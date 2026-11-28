@@ -12,8 +12,8 @@ This is a personal configuration, and I do not expect contributions. These guide
 6. **Consistent terminology**: reuse headers when useful and adapt descriptions to context.
 7. **Precise wording**: prefer familiar, specific terms over vague or inflated language.
 8. **Abbreviations**: use widely understood acronyms. Spell out uncommon or unclear ones.
-9. **Placement and length**: place comments directly above the code they describe, without a blank line. Keep lines within 80 characters and wrap longer descriptions at natural points.
-10. **Punctuation and language**: use US English, periods on both lines, and `NOTE`, `TODO`, or `FIXME` for inline notes.
+9. **Placement and length**: place comments directly above the code they describe, without a blank line.
+10. **Punctuation and language**: use US English and end both comment lines with a period. Use `NOTE`, `TODO`, or `FIXME` for inline notes.
 
 ## Examples
 
