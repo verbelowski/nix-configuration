@@ -1,6 +1,6 @@
 # Commenting guidelines
 
-This is a personal configuration, and I do not expect contributions. These guidelines describe the comment style used in its source files.
+This is a personal configuration, and I do not expect contributions. These guidelines describe its comment style.
 
 ## Rules
 
@@ -9,7 +9,7 @@ This is a personal configuration, and I do not expect contributions. These guide
 3. **Natural descriptions**: explain useful context in plain language. Verbs are welcome when they clarify meaning.
 4. **One main point**: keep each comment focused. Split unrelated details into separate comments when needed.
 5. **No awkward repetition**: avoid repeated words or forced synonyms within a comment.
-6. **Consistent terminology**: use the same header for the same concept where that improves clarity. Tailor descriptions to context.
+6. **Consistent terminology**: reuse headers when useful and adapt descriptions to context.
 7. **Precise wording**: prefer familiar, specific terms over vague or inflated language.
 8. **Abbreviations**: use widely understood acronyms. Spell out uncommon or unclear ones.
 9. **Placement and length**: place comments directly above the code they describe, without a blank line. Keep lines within 80 characters and wrap longer descriptions at natural points.
