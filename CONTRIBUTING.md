@@ -8,12 +8,12 @@ This is a personal configuration, and I do not expect contributions. These guide
 2. **Clear headers**: use a concise noun phrase, usually two or three words.
 3. **Natural descriptions**: explain useful context in plain language. Verbs are welcome when they clarify meaning.
 4. **One main point**: keep each comment focused. Split unrelated details into separate comments when needed.
-5. **No awkward repetition**: avoid repeating the same word within a comment. Do not use unusual synonyms just for variety.
+5. **No awkward repetition**: avoid repeated words or forced synonyms within a comment.
 6. **Consistent terminology**: use the same header for the same concept where that improves clarity. Adapt the description to the surrounding context.
 7. **Precise wording**: prefer familiar, specific terms over vague or inflated language.
-8. **Abbreviations**: use common technical acronyms when they are widely understood. Spell out rare or unclear abbreviations.
+8. **Abbreviations**: use widely understood acronyms. Spell out uncommon or unclear ones.
 9. **Placement and length**: place comments directly above the code they describe, without a blank line. Keep lines within 80 characters and wrap longer descriptions at natural points.
-10. **Punctuation and language**: use US English and end both lines with a period. Inline notes use `NOTE`, `TODO`, or `FIXME` prefixes.
+10. **Punctuation and language**: use US English, periods on both lines, and `NOTE`, `TODO`, or `FIXME` for inline notes.
 
 ## Examples
 
