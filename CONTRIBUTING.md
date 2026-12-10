@@ -13,9 +13,9 @@ This is a personal configuration, and I do not expect contributions. These guide
 7. **Precise wording**: prefer familiar, specific terms over vague or inflated language.
 8. **Abbreviations**: stick to widely understood acronyms. Spell out uncommon or unclear ones.
 9. **Comment placement**: put comments directly above the code they describe, without a blank line.
-10. **Punctuation and language**: use US English and end both lines with a period. Mark inline notes with `NOTE`, `TODO`, or `FIXME`.
-11. **Distinct verbs**: vary opening verbs within the same module where natural. Reuse verbs when they are the clearest choice.
-12. **Limited repetition**: avoid unnecessary repetition of distinctive words within a file. Prefer precise wording over forced synonyms.
+10. **Punctuation and language**: use US English and end both lines with periods. Use `NOTE`, `TODO`, or `FIXME` for inline notes.
+11. **Distinct verbs**: vary opening verbs within a module when natural. Reuse the clearest verb.
+12. **Limited repetition**: avoid repeating distinctive words within a file. Prefer precise wording to forced synonyms.
 
 ## Examples
 
