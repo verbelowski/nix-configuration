@@ -1,9 +1,3 @@
-# Commenting guidelines
-
-This is a personal configuration, and I do not expect contributions. These guidelines describe its comment style.
-
-## Rules
-
 1. **Two-line structure**: pair a short header with a description, each on its own line.
 2. **Clear headers**: choose a concise noun phrase, usually two or three words.
 3. **Natural descriptions**: explain useful context in plain language with a concise imperative phrase.
@@ -13,30 +7,6 @@ This is a personal configuration, and I do not expect contributions. These guide
 7. **Precise wording**: prefer familiar, specific terms over vague or inflated language.
 8. **Abbreviations**: stick to widely understood acronyms. Spell out uncommon or unclear ones.
 9. **Comment placement**: put comments directly above the code they describe, without a blank line.
-10. **Punctuation and language**: use US English and end both lines with periods. Use `NOTE`, `TODO`, or `FIXME` for inline notes.
+10. **Punctuation and language**: use US English. End both lines with periods. Mark notes with `NOTE`, `TODO`, or `FIXME`.
 11. **Distinct verbs**: vary opening verbs within a module when natural. Reuse the clearest verb.
 12. **Limited repetition**: avoid repeating distinctive words within a file. Prefer precise wording to forced synonyms.
-
-## Examples
-
-> [!TIP]
-> **Good**
->
-> The description explains a reason that is not obvious from the option:
->
-> ```nix
-> # Boot permissions.
-> # Restrict access to the random seed file.
-> fileSystems."/boot".options = [ "umask=0077" ];
-> ```
-
-> [!WARNING]
-> **Avoid**
->
-> ```nix
-> # Boot config.
-> # Sets up the boot loader.
-> boot.loader.systemd-boot.enable = true;
-> ```
->
-> This example uses an abbreviation, repeats `boot`, and describes something already clear from the option name.
