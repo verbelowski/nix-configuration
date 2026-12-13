@@ -1,4 +1,28 @@
-{ vars, ... }: {
+{ lib, pkgs, vars, ... }: let
+  # Signing wrapper.
+  # Load the private key into the agent when needed.
+  signWrapper = pkgs.writeShellApplication {
+    # Executable name.
+    # Identify the generated shell command.
+    name = "git-ssh-sign";
+
+    # Runtime dependencies.
+    # Make OpenSSH commands available to the script.
+    runtimeInputs = [ pkgs.openssh ];
+
+    # Script contents.
+    # Authenticate with the agent before signing.
+    text = ''
+      key="$HOME/.ssh/id_ed25519_sign"
+
+      if [ "''${2:-}" = sign ]; then
+        ssh-add -T "$key.pub" 2>/dev/null || ssh-add "$key" </dev/tty
+      fi
+
+      exec ssh-keygen "$@"
+    '';
+  };
+in {
   # Git configuration.
   # Set global version control preferences.
   programs.git = {
@@ -22,11 +46,24 @@
         signingKey = "~/.ssh/id_ed25519_sign.pub";
       };
 
-      # Signature format.
-      # Choose SSH and point to the file of trusted signers.
+      # Signature configuration.
+      # Handle SSH signatures and their verification.
       gpg = {
+        # Key format.
+        # Select SSH keys for signing commits and tags.
         format = "ssh";
-        ssh.allowedSignersFile = "~/.ssh/allowed_signers";
+
+        # SSH integration.
+        # Configure verification and signing commands.
+        ssh = {
+          # Signer verification.
+          # Reference the list of trusted public keys.
+          allowedSignersFile = "~/.ssh/allowed_signers";
+
+          # Signing command.
+          # Use the wrapper to handle SSH key authentication.
+          program = lib.getExe signWrapper;
+        };
       };
 
       # Verified history.

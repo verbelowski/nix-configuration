@@ -13,10 +13,6 @@
       # Suppress most kernel messages.
       "quiet"
 
-      # Log verbosity.
-      # Show only emergency messages.
-      "loglevel=0"
-
       # Service status.
       # Hide systemd startup progress.
       "systemd.show_status=false"
@@ -203,6 +199,10 @@
       # Disallow automatic loading of line discipline modules.
       "dev.tty.ldisc_autoload" = 0;
     };
+
+    # Console verbosity.
+    # Show only emergency messages.
+    consoleLogLevel = 0;
 
     # Temporary storage.
     # Clear its contents during boot.

@@ -1,8 +1,12 @@
 # Build artifacts.
-# Omit generated Nix output paths.
+# Skip generated Nix output paths.
 /result
 /result-*
 
 # Swap files.
 # Exclude temporary Neovim data.
 *.sw?
+
+# Local backups.
+# Preserve copies of SSH keys.
+bak/
