@@ -1,31 +1,29 @@
 { ... }: {
-  # Service orchestration.
-  # Background daemon lifecycle management.
+  # Systemd configuration.
+  # Tune policies for low memory, crashes, and logs.
   systemd = {
-    # Resource exhaustion.
-    # Memory depletion handler settings.
+    # Memory protection.
+    # Watch system and user slices.
     oomd = {
       enableSystemSlice = true;
       enableUserSlices = true;
     };
 
-    # Diagnostic policy.
-    # Process memory dump generation.
+    # Core dumps.
+    # Skip storing memory images of failed processes on disk.
     coredump.enable = false;
   };
 
-  # Message collector.
-  # Central runtime event buffer.
-  services.journald = {
-    # Log persistence.
-    # Runtime data placement strategy.
-    storage = "volatile";
+  # Journal configuration.
+  # Set log storage and retention limits.
+  services.journald.settings.Journal = {
+    # Storage mode.
+    # Keep logs in memory only.
+    Storage = "volatile";
 
-    # Journal boundaries.
-    # Footprint size quota specifications.
-    extraConfig = ''
-      RuntimeMaxUse=500M
-      RuntimeMaxFileSize=50M
-    '';
+    # Runtime limits.
+    # Cap journal size and individual files.
+    RuntimeMaxUse = "500M";
+    RuntimeMaxFileSize = "50M";
   };
 }

@@ -1,47 +1,47 @@
 { ... }: {
-  # Code editor.
-  # Terminal-based file modification interface.
+  # Neovim configuration.
+  # Customize the editor and its preferences.
   programs.neovim = {
     # Activation state.
-    # Neovim application switch.
+    # Enable the Neovim editor.
     enable = true;
 
-    # Primary editor.
-    # Environment text modification tool.
+    # Default editor.
+    # Assign Neovim to the `EDITOR` variable.
     defaultEditor = true;
 
-    # Binary shortcuts.
-    # Executable command wrappers.
+    # Command aliases.
+    # Provide `vi` and `vim` commands.
     viAlias = true;
     vimAlias = true;
 
-    # Initialization script.
-    # Embedded Lua environment configuration.
+    # Editor preferences.
+    # Set Neovim options using Lua.
     initLua = ''
-      -- Line indicators.
-      -- Sequential margin number visibility.
-      vim.opt.number = true
+      -- Line numbering.
+      -- Show absolute line numbers.
+      vim.opt.number = true;
 
-      -- Buffer markers.
-      -- Unused workspace symbol suppression.
+      -- End-of-buffer markers.
+      -- Hide the tilde characters below the last line.
       vim.opt.fillchars = { eob = " " }
 
-      -- Indentation width.
-      -- Code structure offset rules.
+      -- Indentation style.
+      -- Use two spaces instead of tab characters.
       vim.opt.tabstop = 2
       vim.opt.shiftwidth = 2
       vim.opt.expandtab = true
 
-      -- Cursor position.
-      -- Active line highlight mode.
+      -- Line highlighting.
+      -- Mark the row under the cursor.
       vim.opt.cursorline = true
 
-      -- Edit history.
-      -- Persistent change storage.
+      -- Undo history.
+      -- Preserve it across Neovim restarts.
       vim.opt.undofile = true
 
-      -- Search sensitivity.
-      -- Character casing query behavior.
+      -- Search behavior.
+      -- Ignore case unless uppercase letters are used.
       vim.opt.ignorecase = true
       vim.opt.smartcase = true
     '';

@@ -1,19 +1,18 @@
 { dir }:
-  # Folder validation.
-  # Target path presence requirement.
+  # Directory validation.
+  # Require the target path to exist.
   assert builtins.pathExists dir;
 let
-  # Directory contents.
-  # Evaluated filesystem element catalog.
+  # Directory entries.
+  # Read what the target path contains.
   dirEntries = builtins.readDir dir;
-  dirEntryNames = builtins.sort builtins.lessThan (builtins.attrNames dirEntries);
 
-  # Extension pattern.
-  # Specific language file criteria.
+  # File filtering.
+  # Select regular entries with the Nix extension.
   isNixFile = name: builtins.match ".*\\.nix$" name != null;
   isRegularNixFile = name: dirEntries.${name} == "regular" && isNixFile name;
 in
-  # Module resolution.
-  # Absolute filesystem location index.
+  # Module list.
+  # Return absolute paths of the matching files.
   map (file: dir + "/${file}")
-    (builtins.filter isRegularNixFile dirEntryNames)
+    (builtins.filter isRegularNixFile (builtins.attrNames dirEntries))

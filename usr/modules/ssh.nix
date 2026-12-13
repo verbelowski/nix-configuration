@@ -1,53 +1,37 @@
 { ... }: {
-  # Secure shell.
-  # Encrypted remote access protocol.
+  # SSH configuration.
+  # Define remote connections and authentication.
   programs.ssh = {
     # Activation state.
-    # Connection client switch.
+    # Enable the SSH client.
     enable = true;
 
-    # Standard settings.
-    # Default client options toggle.
+    # Host defaults.
+    # Disable Home Manager's predefined SSH entries.
     enableDefaultConfig = false;
 
-    # Option configuration.
-    # Connection lookup table.
-    settings = {
-      # Wildcard pattern.
-      # Global connection default rules.
-      "*" = {
-        # Identity restriction.
-        # Key file enforcement flag.
-        IdentitiesOnly = true;
+    # GitHub settings.
+    # Configure authentication for the remote host.
+    settings."github.com" = {
+      # Remote user.
+      # Use GitHub's SSH account.
+      User = "git";
 
-        # Host obfuscation.
-        # Server registry hash toggle.
-        HashKnownHosts = true;
+      # Authentication identity.
+      # Specify the private key for GitHub connections.
+      IdentityFile = "~/.ssh/id_ed25519_auth";
 
-        # Known hosts.
-        # Trusted server key storage.
-        UserKnownHostsFile = "~/.ssh/known_hosts";
+      # Key selection.
+      # Use only the explicitly configured identity files.
+      IdentitiesOnly = true;
 
-        # Connection probes.
-        # Keep-alive packet transmission frequency.
-        ServerAliveInterval = 60;
-
-        # Agent integration.
-        # Background key import policy.
-        AddKeysToAgent = "yes";
-      };
-
-      # Platform host.
-      # Code repository authentication parameters.
-      "github.com" = {
-        # Service account.
-        # Remote platform login identifier.
-        User = "git";
-
-        # Key location.
-        # Private credential file path.
-        IdentityFile = "~/.ssh/id_ed25519_auth";
-      };
+      # Agent integration.
+      # Load the authentication key into the SSH agent when used.
+      AddKeysToAgent = "yes";
     };
   };
+
+  # Background service.
+  # Run an SSH agent for managing private keys.
+  services.ssh-agent.enable = true;
 }

@@ -1,29 +1,29 @@
 { pkgs, vars, ... }: {
-  # Account records.
-  # User profile definitions.
+  # User configuration.
+  # Specify account and shell preferences.
   users = {
     # Default shell.
-    # Command interpreter package selection.
+    # Use Zsh for users without an explicit choice.
     defaultUserShell = pkgs.zsh;
 
-    # Identity parameters.
-    # Primary user profile details.
+    # Primary account.
+    # Create the main interactive user.
     users.${vars.user.name} = {
       # Account type.
-      # Non-system interactive profile flag.
+      # Make this a regular, non-system user.
       isNormalUser = true;
 
-      # Account label.
-      # Formatted text representation.
+      # User description.
+      # Set the display name for the account.
       description = vars.capitalize vars.user.name;
 
-      # Group access.
-      # Permission elevation membership list.
-      extraGroups = [ "networkmanager" "wheel" ]; # TODO: Add groups as configuration grows (e.g. `audio`, `video`, `render`, `input`, `lp`).
+      # Group membership.
+      # Assign this user additional system privileges.
+      extraGroups = [ "wheel" "networkmanager" "gamemode" ];
     };
   };
 
   # Shell integration.
-  # Interactive session system integration.
+  # Enable Zsh system-wide.
   programs.zsh.enable = true;
 }

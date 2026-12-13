@@ -1,60 +1,60 @@
 { pkgs, vars, ... }: {
-  # External modules.
-  # System directory component declarations.
+  # Module imports.
+  # Load every module from the system directory.
   imports = import ../lib/import-modules.nix {
     dir = ../sys/modules;
   };
 
-  # Platform domain.
-  # System profile resource specifications.
+  # Environment configuration.
+  # Provide system-wide software and session settings.
   environment = {
-    # System software.
-    # Globally accessible binary packages.
+    # Installed software.
+    # Make selected tools and applications available.
     systemPackages = with pkgs; [ ];
 
-    # Runtime parameters.
-    # System environment variable definitions.
+    # Session environment.
+    # Define values inherited by system sessions.
     sessionVariables = {
-      # Graphics vendor.
-      # NVIDIA driver platform assignment.
+      # Graphics drivers.
+      # Set NVIDIA as the default provider.
       LIBVA_DRIVER_NAME = "nvidia";
       __GLX_VENDOR_LIBRARY_NAME = "nvidia";
 
-      # Acceleration mode.
-      # Direct hardware decode backend.
+      # Decoding backend.
+      # Select direct NVIDIA integration.
       NVD_BACKEND = "direct";
     };
   };
 
-  # System scope.
-  # Machine platform lifecycle architecture.
+  # System maintenance.
+  # Manage update scheduling and release tracking.
   system = {
     # Automatic upgrades.
-    # Scheduled system rebuild routine.
+    # Rebuild the system from the remote flake on a schedule.
     autoUpgrade = {
       # Activation state.
-      # Background daemon execution switch.
+      # Enable the systemd timer.
       enable = true;
 
-      # Execution interval.
-      # Maintenance interval timing specification.
-      dates = "weekly";
+      # Upgrade mode.
+      # Keep the current inputs pinned instead of updating them.
+      upgrade = false;
 
-      # Target path.
-      # Flake repository configuration location.
-      flake = "/home/${vars.user.name}/nix-configuration#nixos";
+      # Execution schedule.
+      # Run the job every Sunday.
+      dates = "Sun 06:00"; # NOTE: `persistent` defaults to `true`, so missed runs are triggered on next boot.
 
-      # Update parameters.
-      # Lockfile input revision arguments.
-      flags = [ "--update-input" "nixpkgs" "--update-input" "home-manager" ];
+      # Flake target.
+      # Specify the configuration to upgrade.
+      flake = "github:verbelowski/nix-configuration#${vars.hostname}";
 
-      # Automatic reboot.
-      # Post-update power cycle authorization.
-      allowReboot = true; # NOTE: `persistent` defaults to `true`, so missed weekly upgrades run on next boot.
+      # Compiler output.
+      # Print full logs while building.
+      flags = [ "--print-build-logs" ];
     };
 
     # State compatibility.
-    # Backwards migration release baseline.
+    # Match the NixOS release of the first installation.
     stateVersion = vars.stateVersion;
   };
 }

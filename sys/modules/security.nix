@@ -1,21 +1,21 @@
 { ... }: {
-  # System security enforcement.
-  # Authentication privilege escalation policies.
+  # Security configuration.
+  # Enforce system-wide protection measures.
   security = {
     # Privilege escalation.
-    # Superuser command execution rules.
+    # Configure administrative access through sudo.
     sudo = {
-      # Password prompt.
-      # Escalation authentication requirement flag.
-      wheelNeedsPassword = false; # TODO: Remove this option for security reasons once the configuration is complete.
+      # Password authentication.
+      # Allow wheel group members to run commands without a prompt.
+      wheelNeedsPassword = false;
 
-      # Wheel boundary.
-      # Superuser access restriction switch.
+      # Execution restrictions.
+      # Limit sudo access to wheel group members.
       execWheelOnly = true;
     };
 
-    # Kernel protection.
-    # System execution space shield.
+    # Image integrity.
+    # Prevent replacing the running kernel.
     protectKernelImage = true; # NOTE: This option appends `nohibernate` to `boot.kernelParams` and disables `kexec_load`.
   };
 }

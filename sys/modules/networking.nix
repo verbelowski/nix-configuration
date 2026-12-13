@@ -1,60 +1,56 @@
 { vars, ... }: {
-  # Network management.
-  # Interface connectivity daemon control.
+  # Network configuration.
+  # Provide host connectivity and name resolution.
   networking = {
-    # Machine identifier.
-    # Local network node designation.
+    # Host identity.
+    # Assign the system hostname.
     hostName = vars.hostname;
 
-    # Name servers.
-    # Static DNS resolver addresses.
+    # DNS servers.
+    # Specify Quad9 resolver addresses.
     nameservers = [ "9.9.9.9" "149.112.112.112" "2620:fe::fe" "2620:fe::9" ];
 
-    # NetworkManager daemon.
-    # System interface state parameters.
+    # Connection management.
+    # Configure wired and wireless interfaces.
     networkmanager = {
       # Activation state.
-      # Network management daemon status.
+      # Enable NetworkManager at startup.
       enable = true;
 
-      # Log verbosity.
-      # Diagnostic message filter level.
-      logLevel = "OFF";
-
-      # Resolution backend.
-      # Name service integration daemon.
+      # DNS integration.
+      # Route name resolution through systemd-resolved.
       dns = "systemd-resolved";
 
-      # Wireless interface.
-      # Radio hardware operation parameters.
+      # Wireless networking.
+      # Set Wi-Fi adapter preferences.
       wifi = {
-        # Power preservation.
-        # Adapter energy conservation mode.
+        # Power saving.
+        # Keep the Wi-Fi radio fully awake.
         powersave = false;
 
-        # Hardware identity.
-        # Physical adapter address randomization.
+        # Tracking protection.
+        # Randomize the MAC address on every connection.
         macAddress = "random";
       };
     };
   };
 
-  # Domain resolution.
-  # Systemd DNS lookup service.
+  # DNS resolver.
+  # Handle system-wide name lookups.
   services.resolved = {
     # Activation state.
-    # Local address lookup status.
+    # Turn on systemd-resolved.
     enable = true;
 
-    # Option configuration.
-    # Encrypted transmission protocol settings.
+    # Resolver settings.
+    # Apply security options to DNS queries.
     settings.Resolve = {
-      # Record validation.
-      # Cryptographic zone signature verification.
+      # DNSSEC validation.
+      # Verify the authenticity of DNS responses.
       DNSSEC = "true";
 
-      # Transport security.
-      # Encrypted query tunnel enforcement.
+      # Encrypted transport.
+      # Require TLS for communication with DNS servers.
       DNSOverTLS = "true";
     };
   };

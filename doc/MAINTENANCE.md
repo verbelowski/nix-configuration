@@ -1,0 +1,94 @@
+# Maintenance
+
+Routine commands for updating the system and maintaining the Nix store.
+
+## Contents
+
+- [Flake updates](#flake-updates)
+- [Garbage collection](#garbage-collection)
+- [Rollback](#rollback)
+- [Store optimization](#store-optimization)
+
+## Flake updates
+
+Refresh all pinned inputs in `flake.lock`:
+
+```bash
+nix flake update --flake ~/nix-configuration
+```
+
+Update a single input instead:
+
+```bash
+nix flake update nixpkgs --flake ~/nix-configuration
+```
+
+Apply the configuration with the refreshed inputs:
+
+```bash
+sudo nixos-rebuild switch --flake ~/nix-configuration#nixos
+```
+
+## Garbage collection
+
+> [!CAUTION]
+> Garbage collection removes unreferenced store paths and old generations. Deleted generations are no longer available for rollback.
+
+A weekly collection is scheduled in `sys/modules/nix.nix` (via a systemd timer, retaining the last `14` days). To run one immediately:
+
+```bash
+sudo nix-collect-garbage --delete-older-than 14d
+sudo nixos-rebuild boot --flake ~/nix-configuration#nixos
+```
+
+> [!IMPORTANT]
+> Deleting generations leaves stale entries in the `systemd-boot` menu. `nixos-rebuild boot` (or `switch`) regenerates it.
+
+> [!TIP]
+> `sudo` only cleans root's profiles and the system profile. Run garbage collection without `sudo` to clean your user profiles:
+>
+> ```bash
+> nix-collect-garbage --delete-older-than 14d
+> ```
+
+List the system generations:
+
+```bash
+sudo nix-env --list-generations --profile /nix/var/nix/profiles/system
+```
+
+Delete a specific generation, purge unreferenced paths, and refresh the boot menu:
+
+```bash
+sudo nix-env --delete-generations 7 --profile /nix/var/nix/profiles/system
+sudo nix-collect-garbage
+sudo nixos-rebuild boot --flake ~/nix-configuration#nixos
+```
+
+## Rollback
+
+Revert to the previous generation:
+
+```bash
+sudo nixos-rebuild switch --rollback
+```
+
+> [!TIP]
+> If the active generation fails to boot, select an older one from the `systemd-boot` menu during startup.
+
+## Store optimization
+
+Deduplicate identical files in the store via hard links:
+
+```bash
+sudo nix-store --optimise
+```
+
+> [!TIP]
+> Automatic deduplication of every future build is enabled in `sys/modules/nix.nix` through the `auto-optimise-store` setting.
+
+Verify the store and repair corrupted paths:
+
+```bash
+sudo nix-store --verify --check-contents --repair
+```

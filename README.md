@@ -1,404 +1,255 @@
-# nix-configuration
+<!-- Page layout. -->
+<!-- Center the main content. -->
+<div id="top" align="center">
+  <!-- NixOS branding. -->
+  <!-- Feature the official distribution logo. -->
+  <img src=".github/assets/nixos-logo.png" alt="NixOS logo" width="100px" />
 
-Personal NixOS configuration with Hyprland and Noctalia shell dotfiles.
+  <!-- Project identity. -->
+  <!-- Display the repository name and description. -->
+  <h3>nix-configuration</h3>
+  <p>Personal NixOS configuration with Hyprland and Noctalia shell dotfiles.</p>
+
+  <!-- Color scheme. -->
+  <!-- Illustrate the desktop appearance. -->
+  <img src=".github/assets/nixos-palette.png" alt="NixOS color palette" width="600px" />
+
+  <!-- Layout spacing. -->
+  <!-- Separate the header from the links. -->
+  <br />
+
+  <!-- Repository badges. -->
+  <!-- Link each graphic to its corresponding page. -->
+  [![GitHub stargazers count][stars]][stars-href]
+  [![GitHub repository size][repo-size]][repo-size-href]
+  [![NixOS stable release branch][nixos]][nixos-href]
+  [![MIT open source license][license]][license-href]
+</div>
 
 > [!WARNING]
-> **Notice & Disclaimer**
-> * **Scope**: Represents personal reference notes and custom system dotfiles, not an installation guide.
-> * **Usage**: Permitted for educational reference and inspection.
-> * **Liability**: Execution occurs strictly at your own risk. No liability is assumed for system instability, misconfiguration, or data loss.
+> **Work in progress.** This is a personal configuration for my own machine, not a tutorial or a general-purpose installer. It is incomplete and changes continuously, so deploying it will not yet provide a fully working graphical environment. Browse and reuse ideas at your own risk.
 
-## Project Structure
+## Contents
+
+- [Overview](#overview)
+- [Target hardware](#target-hardware)
+- [Repository structure](#repository-structure)
+- [Usage](#usage)
+- [Keybindings](#keybindings)
+- [Documentation](#documentation)
+- [License](#license)
+- [References](#references)
+
+## Overview
+
+A flake-based NixOS configuration for a single desktop machine, managed through `flake.nix`.
+
+| Path   | Role                 | Key files                                         |
+| ------ | -------------------- | ------------------------------------------------- |
+| `sys/` | NixOS modules        | `configuration.nix`, `hardware-configuration.nix` |
+| `usr/` | Home Manager modules | `home.nix`                                        |
+| `lib/` | Shared helpers       | `import-modules.nix`, `shared-variables.nix`      |
+
+To add a module, create a `.nix` file in `sys/modules/` or `usr/modules/`. The `import-modules.nix` helper loads regular `.nix` files alphabetically, without subdirectories or manual imports. Stage new files with `git add` because flakes ignore untracked files.
+
+## Target hardware
+
+This configuration targets a Lenovo IdeaCentre Gaming 5 desktop:
+
+- **CPU**: Intel Core i5-10400F (6 cores, 12 threads, 2.90–4.30 GHz, 12 MB cache)
+- **Chipset**: Intel B560
+- **RAM**: 16 GB DDR4 (3200 MHz)
+- **GPU**: NVIDIA GeForce RTX 3060 (12 GB GDDR6)
+- **Storage**: 512 GB NVMe SSD, 120 GB SATA SSD, 1 TB USB SSD, 2 TB USB HDD
+- **Network**: Wi-Fi 5 (802.11 a/b/g/n/ac), 10/100/1000 Mbps Ethernet
+- **PSU**: 380 W
+
+## Repository structure
 
 ```bash
+├── .github
+│   ├── assets
+│   │   ├── nixos-logo.png
+│   │   │   # NixOS branding.
+│   │   │   # Feature the official distribution logo.
+│   │   └── nixos-palette.png
+│   │       # Color scheme.
+│   │       # Illustrate the desktop appearance.
+│   ├── workflows
+│   │   └── checks.yml
+│   │       # Automated checks.
+│   │       # Verify configuration and code quality.
+│   └── dependabot.yml
+│       # Dependency updates.
+│       # Monitor GitHub Actions for new versions.
+├── doc
+│   ├── CONTRIBUTING.md
+│   │   # Commenting guidelines.
+│   │   # Establish the comment style.
+│   ├── INSTALLATION.md
+│   │   # Installation guide.
+│   │   # Describe the steps for a fresh system.
+│   └── MAINTENANCE.md
+│       # Maintenance instructions.
+│       # Outline routine upkeep tasks.
 ├── lib
 │   ├── import-modules.nix
-│   │   ├── # Module importer.
-│   │   ├── # Automatic Nix file evaluator.
-│   ├── shared-variables.nix
-│   │   ├── # Global variables.
-│   │   ├── # Common system expression values.
+│   │   # Module discovery.
+│   │   # Load Nix files in alphabetical order.
+│   └── shared-variables.nix
+│       # Shared values.
+│       # Provide common data to multiple modules.
 ├── sys
 │   ├── modules
 │   │   ├── boot.nix
-│   │   │   ├── # Boot initialization.
-│   │   │   ├── # Primary execution framework specification.
+│   │   │   # Boot configuration.
+│   │   │   # Select the bootloader and kernel.
 │   │   ├── console.nix
-│   │   │   ├── # TTY console.
-│   │   │   ├── # Virtual screen layout options.
+│   │   │   # Terminal preferences.
+│   │   │   # Customize the console appearance and behavior.
 │   │   ├── hardware.nix
-│   │   │   ├── # Hardware management.
-│   │   │   ├── # Physical component firmware configuration.
+│   │   │   # Hardware and desktop.
+│   │   │   # Enable drivers, the compositor, and gaming tools.
 │   │   ├── i18n.nix
-│   │   │   ├── # Localization preferences.
-│   │   │   ├── # Regional language encoding rules.
+│   │   │   # Regional settings.
+│   │   │   # Set language, locale, and time zone.
 │   │   ├── networking.nix
-│   │   │   ├── # Network management.
-│   │   │   ├── # Interface connectivity daemon control.
+│   │   │   # Network connectivity.
+│   │   │   # Manage wired and wireless connections.
 │   │   ├── nix.nix
-│   │   │   ├── # Package manager.
-│   │   │   ├── # Nix engine subsystem configuration.
+│   │   │   # Package management.
+│   │   │   # Control package builds and store cleanup.
 │   │   ├── security.nix
-│   │   │   ├── # System security enforcement.
-│   │   │   ├── # Authentication privilege escalation policies.
+│   │   │   # System hardening.
+│   │   │   # Restrict access and enable protections.
 │   │   ├── systemd.nix
-│   │   │   ├── # Service orchestration.
-│   │   │   ├── # Background daemon lifecycle management.
-│   │   ├── users.nix
-│   │   │   ├── # Account records.
-│   │   │   ├── # User profile definitions.
+│   │   │   # Init system.
+│   │   │   # Govern out-of-memory handling and logging.
+│   │   └── users.nix
+│   │       # User accounts.
+│   │       # Assign shells and group memberships.
 │   ├── configuration.nix
-│   │   ├── # External modules.
-│   │   ├── # System directory component declarations.
-│   ├── hardware-configuration.nix
-│   │   ├── # Storage mounts.
-│   │   ├── # Physical disk filesystem specifications.
+│   │   # System definition.
+│   │   # Declare the modules used by NixOS.
+│   └── hardware-configuration.nix
+│       # Hardware detection.
+│       # Specify filesystem mounts and device settings.
 ├── usr
 │   ├── modules
 │   │   ├── git.nix
-│   │   │   ├── # Version control.
-│   │   │   ├── # Source code revision history.
+│   │   │   # Version control.
+│   │   │   # Track changes and sign commits.
 │   │   ├── hyprland.nix
-│   │   │   ├── # Wayland compositor.
-│   │   │   ├── # Dynamic tiling window manager.
+│   │   │   # Window layout.
+│   │   │   # Arrange windows and desktop behavior.
 │   │   ├── neovim.nix
-│   │   │   ├── # Code editor.
-│   │   │   ├── # Terminal-based file modification interface.
+│   │   │   # Text editor.
+│   │   │   # Personalize editing tools and workflows.
 │   │   ├── ssh.nix
-│   │   │   ├── # Secure shell.
-│   │   │   ├── # Encrypted remote access protocol.
-│   │   ├── zsh.nix
-│   │   │   ├── # Command interpreter.
-│   │   │   ├── # Interactive terminal session customization.
-│   ├── home.nix
-│   │   ├── # External modules.
-│   │   ├── # User directory component declarations.
+│   │   │   # Remote access.
+│   │   │   # Authenticate connections with SSH keys.
+│   │   └── zsh.nix
+│   │       # Command shell.
+│   │       # Enhance the interactive terminal experience.
+│   └── home.nix
+│       # Home environment.
+│       # Assemble the Home Manager modules.
+├── .editorconfig
+│   # Editor rules.
+│   # Standardize file formatting options.
+├── .gitattributes
+│   # Path attributes.
+│   # Define how Git treats repository files.
+├── .gitignore
+│   # Excluded paths.
+│   # Keep temporary files out of version control.
+├── CLAUDE.md
+│   # Assistant instructions.
+│   # Guide Claude Code through the repository.
 ├── flake.lock
-│   ├── # Dependency lockfile.
-│   ├── # Exact input revision pins.
+│   # Dependency locking.
+│   # Pin each input to its exact source revision.
 ├── flake.nix
-│   ├── # Flake entrypoint.
-│   ├── # Complete project input schema.
+│   # Flake definition.
+│   # List inputs and system outputs.
+├── install.sh
+│   # Installation script.
+│   # Automate the NixOS deployment steps.
 ├── LICENSE
-│   ├── # Software license.
-│   ├── # Legal distribution rights terms.
+│   # License terms.
+│   # Grant permission to use and modify the code.
 ├── README.md
-│   ├── # Project documentation.
-│   ├── # Repository instruction manual.
+│   # Project documentation.
+│   # Summarize the configuration and its usage.
+└── TODO.md
+    # Pending tasks.
+    # Document upcoming changes and code snippets.
 ```
 
-## Firmware Shortcuts
+## Usage
 
-> [!NOTE]
-> These key bindings are specific to a Lenovo IdeaCentre Gaming 5 desktop and may differ on other hardware.
->
-> * **CPU**: Intel Core i5-10400F (6 cores, 12 threads, 2.90–4.30 GHz, 12 MB cache)
-> * **Chipset**: Intel B560
-> * **RAM**: 16 GB DDR4 (3200 MHz)
-> * **GPU**: NVIDIA GeForce RTX 3060 (12 GB GDDR6)
-> * **Storage**: 512 GB NVMe SSD, 120 GB SATA SSD, 1 TB USB SSD, 2 TB USB HDD
-> * **Network**: Wi-Fi 5 (802.11 a/b/g/n/ac), 10/100/1000 Mbps LAN
-> * **PSU**: 380 W
-
-* **F1**: Access BIOS/UEFI firmware interface.
-* **F5**: Display hardware asset information.
-* **F10**: Execute system diagnostic utility.
-* **F12**: Trigger boot device selection menu.
-
-## Disk Sanitization
-
-Permanent storage erasure via block overwrite.
-
-> [!CAUTION]
-> This operation causes irreversible data loss on the designated target device. Verification of the correct identifier is mandatory before execution.
-
-> [!IMPORTANT]
-> Replace `/dev/nvme0n1` with the target block device identifier. Process duration depends on the storage capacity and write velocity.
-
-```bash
-lsblk
-dd if=/dev/zero of=/dev/nvme0n1 bs=1M status=progress
-```
-
-## NixOS Installation
-
-### 1. Root Access
-
-Switch to the root user to begin the installation process.
-
-```bash
-sudo -i
-```
-
-> [!TIP]
-> Press `Ctrl+L` to clear the terminal screen.
-
-### 2. Internet Connection
-
-Establish a Wi-Fi connection if you are not using an Ethernet cable.
-
-```bash
-nmcli device wifi list
-nmcli device wifi connect "WIFI_NAME" password "WIFI_PASSWORD"
-```
-
-Verify IP allocation and check network connectivity.
-
-```bash
-ip a
-ping nixos.org
-```
-
-> [!TIP]
-> Press `Ctrl+C` to interrupt and exit the current operation.
-
-### 3. Disk Partitioning
-
-Identify your drive and create the required GPT partitions.
-
-```bash
-lsblk
-cfdisk /dev/nvme0n1
-```
-
-* Select a **GPT** partition table.
-* Create a new partition → `1G` → **EFI System**
-* Create a new partition → `4G` → **Linux swap**
-* Create a new partition → Remaining disk space → **Linux filesystem**
-* Confirm changes by selecting **Write**, then terminate with **Quit**.
-
-### 4. Partition Formatting
-
-Initialize the filesystems on the newly created partitions.
-
-```bash
-mkfs.ext4 -L nixos /dev/nvme0n1p3
-mkswap -L swap /dev/nvme0n1p2
-mkfs.fat -F 32 -n boot /dev/nvme0n1p1
-```
-
-### 5. Partition Mounting
-
-Mount the partitions to the target installation directory and enable swap.
-
-> [!NOTE]
-> The `umask=077` flag restricts permissions on the FAT32 boot partition to `root` (0700), preventing `systemd-boot` security warnings regarding world-accessible random seed files.
-
-```bash
-mount /dev/nvme0n1p3 /mnt
-mount -o umask=077 --mkdir /dev/nvme0n1p1 /mnt/boot/efi
-swapon /dev/nvme0n1p2
-mount -t efivarfs efivarfs /sys/firmware/efi/efivars
-```
-
-### 6. System Configuration
-
-Generate the initial configuration structure.
-
-```bash
-nixos-generate-config --root /mnt
-vim /mnt/etc/nixos/configuration.nix
-```
-
-Update the generated `configuration.nix` with the following base settings:
-
-```nix
-{ pkgs, ... }: {
-  # External modules.
-  # Hardware structural component declarations.
-  imports = [ ./hardware-configuration.nix ];
-
-  # Boot loader.
-  # Systemd-based UEFI entry management.
-  boot.loader = {
-    # Systemd-boot manager.
-    # EFI binary selection daemon.
-    systemd-boot.enable = true;
-
-    # Firmware interface.
-    # Non-volatile variables access.
-    efi = {
-      canTouchEfiVariables = true;
-      efiSysMountPoint = "/boot/efi";
-    };
-  };
-
-  # Kernel selection.
-  # Core operating system drivers.
-  boot.kernelPackages = pkgs.linuxPackages_zen;
-
-  # NetworkManager daemon.
-  # Network configuration controller integration.
-  networking.networkmanager.enable = true;
-
-  # Account records.
-  # User profile definitions.
-  users.users.vertennn = {
-    # Account type.
-    # Non-system interactive profile flag.
-    isNormalUser = true;
-
-    # Group access.
-    # Permission elevation membership list.
-    extraGroups = [ "wheel" ];
-  };
-
-  # System software.
-  # Globally accessible binary packages.
-  environment.systemPackages = with pkgs; [ git ];
-
-  # State compatibility.
-  # Backwards migration release baseline.
-  system.stateVersion = "26.05";
-}
-```
-
-### 7. Installer Execution
-
-Run the installer and set the password for your user account.
-
-```bash
-nixos-install
-nixos-enter --root /mnt -c 'passwd vertennn'
-```
-
-### 8. System Reboot
-
-Restart the machine to boot into your new system.
-
-```bash
-reboot
-```
-
-## SSH Keys
-
-Create the target SSH directory.
-
-```bash
-mkdir -p ~/.ssh
-```
-
-Generate a signing and an authentication key pair.
-
-> [!WARNING]
-> A passphrase must be configured for key encryption. Without a passphrase, the key remains unencrypted and the `-a 32` flag has no effect.
-
-```bash
-ssh-keygen -t ed25519 -a 32 -C "id_ed25519_sign" -f ~/.ssh/id_ed25519_sign
-ssh-keygen -t ed25519 -a 32 -C "id_ed25519_auth" -f ~/.ssh/id_ed25519_auth
-```
-
-Restrict access to the generated key material.
-
-> [!IMPORTANT]
-> Local Git SSH signature verification requires manual creation and population of the `~/.ssh/allowed_signers` file, whereas `~/.ssh/known_hosts` is generated automatically during SSH connections.
-
-```bash
-chmod 700 ~/.ssh
-chmod 600 ~/.ssh/id_ed25519_{auth,sign}
-chmod 644 ~/.ssh/*.pub ~/.ssh/known_hosts ~/.ssh/allowed_signers
-```
-
-## Configuration Deployment
-
-> [!IMPORTANT]
-> **Prerequisites**
-> * **Network**: Ensure active network connectivity on the newly booted system.
-> * **SSH Keys**: Complete key generation (in the section above) to enable Git authentication and commit signing.
-
-Clone the configuration repository to the home directory.
-
-```bash
-git clone https://github.com/verbelowski/nix-configuration.git
-```
-
-Build and apply the system configuration flake.
+Apply the configuration after making changes:
 
 ```bash
 sudo nixos-rebuild switch --flake ~/nix-configuration#nixos
 ```
 
-> [!TIP]
-> Once this configuration is applied, Git SSH authentication and URL rewrites take effect, enabling repository operations via SSH:
->
-> ```bash
-> git clone git@github.com:verbelowski/nix-configuration.git
-> ```
+For a clean installation, follow [INSTALLATION.md](doc/INSTALLATION.md). For routine upkeep, see [MAINTENANCE.md](doc/MAINTENANCE.md).
 
-Remove legacy imperative channels to enforce pure Flake evaluation.
+## Keybindings
 
-```bash
-sudo rm -rf /root/.nix-defexpr/channels
-sudo rm -rf /nix/var/nix/profiles/per-user/root/channels
-```
+Only bindings relevant to working on this configuration are listed here.
 
-## Shortcut Reference
+Hyprland:
 
-> [!NOTE]
-> Bindings relevant to the machine configuration process, not an exhaustive list for either environment.
+- **Ctrl+Q**: open a terminal.
+- **Ctrl+M**: switch to a TTY.
+- **Ctrl+Alt+F1-F6**: switch between virtual consoles.
 
-Hyprland environment key bindings.
+Neovim:
 
-* **Ctrl+Q**: Initiate built-in terminal session.
-* **Ctrl+M**: Switch to TTY console environment.
+- **`:%d`**: delete the entire buffer content.
+- **`"+y`**: copy the selection to the system clipboard.
+- **`"+p`**: paste from the system clipboard.
+- **`:e file.nix`**: open a file.
 
-Neovim editor key bindings.
+## Documentation
 
-* **:%d**: Execute file content clearance.
-* **v**: Activate graphical selection layer.
-* **+y**: Copy to system clipboard.
-* **:e file.nix**: Navigate to target file.
-* **+p**: Paste from system clipboard.
-* **i**: Activate text editing layer.
+- [INSTALLATION.md](doc/INSTALLATION.md): fresh system installation.
+- [MAINTENANCE.md](doc/MAINTENANCE.md): updates, garbage collection, rollbacks, and store optimization.
+- [CONTRIBUTING.md](doc/CONTRIBUTING.md): comment style for the Nix files and documentation.
 
-## Commenting Guidelines
+## License
 
-Technical documentation within the source code must adhere to the following restrictions to maintain high quality and structural clarity:
+Distributed under the terms of the MIT License. See [LICENSE](LICENSE).
 
-1. **Two-part structure**: Every comment consists of exactly two single-line parts: a header and a description.
-2. **Header limit**: A thematic title containing a minimum of two and a maximum of three words, gravitating toward the minimum unless fewer words cause ambiguity.
-3. **Verb prohibition**: Both the header and the description are noun phrases, strictly devoid of verbs.
-4. **Description scope**: The description conveys exactly one cohesive fact that expands the header meaning. Compound or unrelated facts joined by conjunctions require separate comments.
-5. **Enumeration format**: Comma-separated lists permitted only for values inherently composed of multiple equivalent parts. Otherwise, a uniform noun phrase is required.
-6. **Vocabulary uniqueness**: Prohibition of word or synonym repetition within a single entry. Requirement for linguistic diversity.
-7. **Cross-file consistency**: Comments documenting the same key across different files share an identical header, while the description adapts to the surrounding context.
-8. **Linguistic precision**: Elimination of generic or vague terms (e.g., `all`, `additional`, `extra`, `various`, `other`, `some`).
-9. **Acronyms and abbreviations**: Allowance strictly for universally recognized technical acronyms (e.g., `API`, `HTTP`). Prohibition of truncated or colloquial terms (e.g., `info`, `config`, `dir` must be expanded to `information`, `configuration`, `directory`).
-10. **Language standard**: Mandatory use of standard US English to eliminate spelling variations (e.g., `color` vs `colour`) and ensure repository-wide consistency.
-11. **Punctuation and typography**: Strict punctuation enforcement. Both the header and the description must end with a period. The description must begin with a capital letter.
-12. **Comment placement**: Strict vertical positioning directly above the documented code block without blank lines. Inline comments are prohibited unless explicitly prefixed with `NOTE`, `TODO`, or `FIXME`.
-13. **Line length boundary**: Hard character limit of `80` characters per line to prevent IDE text wrapping and ensure the single-line constraint is practical.
-14. **Redundancy prohibition**: Prohibition of comment content directly inferable from adjacent code, including purpose clauses (e.g., "for X") that restate a fact already visible in the syntax. Requirement for information beyond the immediate syntax.
-15. **Value-independent scope**: Description addresses the option's role or category rather than its current specific value. Lists and enumerable settings receive descriptions valid regardless of the entries present or later added.
-16. **Length proportionality**: Description word count does not exceed twice the header word count.
+## References
 
-> [!TIP]
-> **Compliant Example**
->
-> ```nix
-> # Boot loader.
-> # Systemd-based UEFI entry management.
-> boot.loader.systemd-boot.enable = true;
-> ```
+- Nix: [File Reference](https://nix.dev/reference/nix-manual)
+- NixOS: [Options Search](https://search.nixos.org/options?channel=26.11) | [Manual](https://nixos.org/manual/nixos/stable/)
+- Home Manager: [NixOS Settings](https://home-manager.dev/manual/26.11/nixos-options.xhtml)
+- Hyprland: [Compositor Wiki](https://wiki.hypr.land/)
+- Noctalia: [Shell Documentation](https://docs.noctalia.dev/)
+- Zsh: [Runtime Parameters](https://zsh.sourceforge.io/Doc/Release/Options.html)
+- Git: [Configuration Variables](https://git-scm.com/docs/git-config)
+- Neovim: [User Preferences](https://neovim.io/doc/user/options/)
 
-> [!WARNING]
-> **Non-Compliant Example**
->
-> ```nix
-> # Boot config.
-> # Sets up the loader for booting.
-> boot.loader.systemd-boot.enable = true;
-> ```
->
-> **Detected Violations:**
-> * **Verb prohibition**: Contains verb phrase (`sets up`).
-> * **Abbreviation prohibition**: Uses truncated term (`config` instead of `configuration`).
-> * **Vocabulary uniqueness**: Repeats word within entry (`boot`).
+<!-- Star count. -->
+<!-- Report the project's popularity on GitHub. -->
+[stars]: https://img.shields.io/github/stars/verbelowski/nix-configuration?color=fabd2f&labelColor=282828&style=for-the-badge&logo=starship&logoColor=fabd2f
+[stars-href]: https://github.com/verbelowski/nix-configuration/stargazers
 
-## Reference Links
+<!-- Repository size. -->
+<!-- Present the space used by the project. -->
+[repo-size]: https://img.shields.io/github/repo-size/verbelowski/nix-configuration?color=b16286&labelColor=282828&style=for-the-badge&logo=github&logoColor=b16286
+[repo-size-href]: https://github.com/verbelowski/nix-configuration
 
-* Nix: [File Reference](https://nix.dev/manual/nix/2.34/command-ref/conf-file)
-* NixOS: [Options Search](https://search.nixos.org/options?channel=26.05) | [Manual](https://nixos.org/manual/nixos/stable)
-* Home Manager: [NixOS Settings](https://home-manager.dev/manual/26.05/nixos-options.xhtml)
-* Git: [Configuration Variables](https://git-scm.com/docs/git-config)
-* Neovim: [User Preferences](https://neovim.io/doc/user/options)
+<!-- Release channel. -->
+<!-- Show the stable NixOS release. -->
+[nixos]: https://img.shields.io/badge/nixos-stable-blue.svg?color=458588&labelColor=282828&style=for-the-badge&logo=nixos&logoColor=458588
+[nixos-href]: https://nixos.org/
+
+<!-- License information. -->
+<!-- Point to the MIT license. -->
+[license]: https://img.shields.io/static/v1.svg?colorA=282828&colorB=98971a&label=license&message=mit&style=for-the-badge&logo=opensourceinitiative&logoColor=98971a
+[license-href]: https://github.com/verbelowski/nix-configuration/blob/main/LICENSE

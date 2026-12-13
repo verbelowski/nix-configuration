@@ -1,77 +1,77 @@
 { vars, ... }: {
-  # Package manager.
-  # Nix engine subsystem configuration.
+  # Nix configuration.
+  # Control package management and store maintenance.
   nix = {
-    # Activation state.
-    # Channel lookup management switch.
+    # Legacy channels.
+    # Rely on flake inputs instead.
     channel.enable = false;
 
-    # Store cleanup.
-    # Garbage collector schedule settings.
+    # Garbage collection.
+    # Remove unused store paths automatically.
     gc = {
-      # Maintenance trigger.
-      # Automated routine execution status.
-      automatic = true; # NOTE: `persistent` defaults to `true`, so missed biweekly garbage collections run on next boot.
+      # Scheduled runs.
+      # Enable the systemd timer.
+      automatic = true;
 
-      # Execution interval.
-      # Periodic maintenance timing rule.
-      dates = "weekly";
+      # Cleanup schedule.
+      # Run the task every Wednesday.
+      dates = "Wed 03:00"; # NOTE: `persistent` defaults to `true`, so missed runs are triggered on next boot.
 
-      # Retention criteria.
-      # Generation deletion age threshold.
+      # Retention policy.
+      # Delete generations older than 14 days.
       options = "--delete-older-than 14d";
     };
 
-    # Option configuration.
-    # Nix daemon parameter block.
+    # Nix settings.
+    # Configure command behavior and store operations.
     settings = {
-      # Feature flags.
-      # Experimental engine capability switches.
+      # Experimental features.
+      # Activate the modern CLI and flake support.
       experimental-features = [ "nix-command" "flakes" ];
 
-      # Privileged accounts.
-      # Administrative daemon access list.
+      # Trusted users.
+      # Grant the main user elevated Nix daemon privileges.
       trusted-users = [ vars.user.name ];
 
-      # Mirror timeout.
-      # Binary cache response limit.
+      # Connection timeout.
+      # Abort attempts after five seconds.
       connect-timeout = 5;
 
       # Build fallback.
-      # Secondary path compilation authorization.
+      # Allow local builds when substituters are unavailable.
       fallback = true;
 
-      # Package mirrors.
-      # Binary download location URLs.
+      # Binary caches.
+      # Use the Nix Community cache.
       substituters = [ "https://nix-community.cachix.org" ];
 
-      # Download verification.
-      # Cache signature public tokens.
+      # Cache verification.
+      # Trust the Nix Community signing key.
       trusted-public-keys = [ "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs=" ];
 
-      # Repository alerts.
-      # Uncommitted workspace status notifications.
+      # Dirty tree warnings.
+      # Hide notices about modified source trees.
       warn-dirty = false;
 
-      # Store deduplication.
-      # Disk space reduction process.
+      # Store optimization.
+      # Replace duplicate files with hard links.
       auto-optimise-store = true;
 
-      # Minimum boundary.
-      # Storage allocation floor limit.
+      # Minimum free space.
+      # Trigger garbage collection below 128 MB.
       min-free = 128000000;
 
-      # Maximum boundary.
-      # Storage allocation ceiling limit.
+      # Maximum free space.
+      # Reclaim space until 1 GB is available.
       max-free = 1000000000;
     };
   };
 
-  # Proprietary software.
-  # Unfree license policy exemption.
+  # Unfree software.
+  # Accept packages with proprietary licenses.
   nixpkgs.config.allowUnfree = true;
 
-  # Build configuration.
-  # System documentation build toggle.
-  documentation.enable = false;
+  # Local manual.
+  # Skip generating the bundled NixOS documentation.
+  documentation.nixos.enable = false;
 }

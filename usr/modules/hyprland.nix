@@ -1,22 +1,26 @@
 { config, ... }: {
-  # Wayland compositor.
-  # Dynamic tiling window manager.
+  # Hyprland configuration.
+  # Manage the Wayland compositor.
   wayland.windowManager.hyprland = {
     # Activation state.
-    # Background daemon execution switch.
+    # Enable the Hyprland compositor.
     enable = true;
 
-    # Component references.
-    # External binary override sources.
+    # Package ownership.
+    # Defer both packages to the NixOS module.
     package = null;
     portalPackage = null;
 
-    # Integration state.
-    # System manager control option.
-    systemd.enable = false; # NOTE: Home Manager's systemd integration is disabled to avoid conflicts with `programs.hyprland.withUWSM`.
+    # Service integration.
+    # Disable Home Manager's systemd units.
+    systemd.enable = false; # NOTE: This setting prevents conflicts with `programs.hyprland.withUWSM`.
+
+    # Hyprland settings.
+    # Declare compositor preferences and keybindings.
+    settings = { };
   };
 
-  # Session configuration.
-  # Environment variables file.
+  # Session environment.
+  # Export Home Manager variables to UWSM.
   xdg.configFile."uwsm/env".source = "${config.home.sessionVariablesPackage}/etc/profile.d/hm-session-vars.sh";
 }

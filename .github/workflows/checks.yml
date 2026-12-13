@@ -1,0 +1,39 @@
+name: Checks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Nix and shell checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Install Nix
+        uses: cachix/install-nix-action@v32
+
+      - name: Check flake
+        run: nix flake check
+
+      - name: Build NixOS configuration
+        run: nix build .#nixosConfigurations.nixos.config.system.build.toplevel --no-link
+
+      - name: Run static analysis
+        run: |
+          nix develop .# --command bash -euo pipefail -c '
+            git ls-files -z -- "*.nix" ":(exclude)sys/hardware-configuration.nix" | xargs -0 -r nixfmt --check
+            statix check . --ignore sys/hardware-configuration.nix
+            deadnix --fail . --exclude sys/hardware-configuration.nix
+            shellcheck install.sh
+          '

@@ -1,13 +1,13 @@
 { ... }: {
-  # Localization preferences.
-  # Regional language encoding rules.
+  # Locale settings.
+  # Set language and regional preferences.
   i18n = {
-    # Primary language.
-    # System default interface locale.
+    # Default locale.
+    # Use US English as the system language.
     defaultLocale = "en_US.UTF-8";
 
-    # Regional conventions.
-    # Geographic measurement unit rules.
+    # Regional formats.
+    # Apply Polish conventions except for messages and sorting.
     extraLocaleSettings = {
       LC_ADDRESS = "pl_PL.UTF-8";
       LC_IDENTIFICATION = "pl_PL.UTF-8";
@@ -21,7 +21,7 @@
     };
   };
 
-  # System clock.
-  # Geographic timezone designation.
+  # Geographic region.
+  # Select the Warsaw time zone.
   time.timeZone = "Europe/Warsaw";
 }

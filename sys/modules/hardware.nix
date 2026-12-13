@@ -1,88 +1,84 @@
-{ pkgs, ... }: {
-  # Hardware management.
-  # Physical component firmware configuration.
+{ ... }: {
+  # Hardware configuration.
+  # Enable drivers and device-specific settings.
   hardware = {
     # Processor microcode.
-    # Intel errata patch enablement.
+    # Apply Intel CPU fixes at boot.
     cpu.intel.updateMicrocode = true;
 
-    # Device drivers.
-    # Redistributable vendor firmware inclusion.
+    # Device firmware.
+    # Install all redistributable packages.
     enableRedistributableFirmware = true;
 
-    # Visual stack.
-    # Render framework baseline.
+    # Graphics support.
+    # Provide hardware-accelerated rendering.
     graphics = {
       # Activation state.
-      # Direct GPU access switch.
+      # Turn on the OpenGL and Vulkan runtime.
       enable = true;
 
-      # Legacy architecture.
-      # 32-bit user library integration.
+      # Legacy libraries.
+      # Include 32-bit builds for games and Wine.
       enable32Bit = true;
-
-      # Video acceleration.
-      # Hardware decoding driver package.
-      extraPackages = with pkgs; [ nvidia-vaapi-driver ];
     };
 
-    # Dedicated graphics card.
-    # Proprietary driver configuration.
+    # NVIDIA graphics.
+    # Configure the driver and its features.
     nvidia = {
-      # Kernel module type.
-      # Driver architecture variant selection.
-      open = true; # NOTE: `branch` defaults to `stable` if `datacenter.enable` is `false`.
+      # Kernel modules.
+      # Use NVIDIA's open-source implementation.
+      open = true; # NOTE: The driver version defaults to `stable` unless `datacenter.enable` is `true`.
 
-      # Energy preservation.
-      # Dynamic power state policy.
+      # Sleep recovery.
+      # Preserve video memory across suspend and resume.
       powerManagement.enable = true;
 
-      # Device node retention.
-      # Persistence daemon background state.
+      # Persistence daemon.
+      # Keep the GPU initialized between workloads.
       nvidiaPersistenced = true;
     };
   };
 
-  # Display server driver.
-  # Primary graphics module selection.
+  # Display driver.
+  # Load the NVIDIA modules.
   services.xserver.videoDrivers = [ "nvidia" ];
 
-  # System applications.
-  # User environment execution suite.
+  # Desktop programs.
+  # Install the graphical environment and gaming tools.
   programs = {
     # Wayland compositor.
-    # Dynamic tiling window environment.
+    # Set up the Hyprland session.
     hyprland = {
       # Activation state.
-      # Display server session switch.
+      # Enable the Hyprland compositor.
       enable = true;
 
-      # Execution wrapper.
-      # Wayland session manager integration.
+      # Session management.
+      # Launch Hyprland through the UWSM.
       withUWSM = true;
     };
 
-    # Performance profile.
-    # Dynamic system optimization service.
+    # Game performance.
+    # Optimize system behavior during gameplay.
     gamemode = {
       # Activation state.
-      # Background daemon switch.
-      enable = true; # NOTE: `powerManagement.cpuFreqGovernor` switches from `powersave` to `performance` during gameplay.
+      # Switch on automatic tuning.
+      enable = true; # NOTE: GameMode switches the CPU governor to `performance` during gameplay.
 
-      # Option configuration.
-      # GameMode runtime setting block.
+      # Runtime overrides.
+      # Set the values applied while GameMode is active.
       settings.general = {
-        # Process priority.
-        # CPU scheduler override level.
+        # Scheduler boost.
+        # Raise the priority of game processes.
         renice = 10;
 
-        # Screen preservation.
-        # Display idle timeout control.
+        # Screen saver.
+        # Allow it to start during gameplay.
         inhibit_screensaver = 0;
 
-        # Bus control.
-        # Atomic instruction boundary penalty.
-        disable_splitlock = 0; # NOTE: `split_lock_detect` protection is not disabled during gameplay.
+        # Split-lock protection.
+        # Keep the kernel mitigation active.
+        disable_splitlock = 0; # NOTE: `kernel.split_lock_mitigate` is not disabled during gameplay.
       };
     };
   };

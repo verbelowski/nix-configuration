@@ -1,28 +1,28 @@
 { pkgs, vars, ... }: {
-  # External modules.
-  # User directory component declarations.
+  # Module imports.
+  # Load every module from the user directory.
   imports = import ../lib/import-modules.nix {
     dir = ../usr/modules;
   };
 
-  # Platform domain.
-  # User profile resource specifications.
+  # Home configuration.
+  # Provide user-specific software and session settings.
   home = {
-    # Account identity.
-    # User workspace record details.
+    # User identity.
+    # Assign the home directory and account name.
     username = vars.user.name;
     homeDirectory = "/home/${vars.user.name}";
 
-    # User software.
-    # Individual profile binary packages.
+    # Installed software.
+    # Make selected tools and applications available.
     packages = with pkgs; [ ];
 
-    # Runtime parameters.
-    # User environment variable definitions.
-    sessionVariables.NIXOS_OZONE_WL = "1"; # TODO: Expand to an attribute set as environment variables grow.
+    # Session environment.
+    # Define values inherited by user sessions.
+    sessionVariables.NIXOS_OZONE_WL = "1";
 
     # State compatibility.
-    # Backwards migration release baseline.
+    # Match the NixOS release of the first installation.
     stateVersion = vars.stateVersion;
   };
 }

@@ -1,33 +1,26 @@
-{ pkgs, ... }: {
-  # TTY console.
-  # Virtual screen layout options.
+{ vars, ... }: {
+  # Terminal settings.
+  # Customize the virtual console.
   console = {
+    # Display and input.
+    # Set the font and keyboard layout.
     font = "Lat2-Terminus16";
     keyMap = "pl";
+
+    # Early setup.
+    # Apply the font and keymap in the initial ramdisk.
     earlySetup = true;
   };
 
-  # System services.
-  # Background daemon framework controls.
-  services = {
-    # Terminal login.
-    # Console prompt display arguments.
-    getty.extraArgs = [ "--nonewline" "--noissue" "--noreset" "--noclear" ];
+  # Getty service.
+  # Configure the text login on virtual consoles.
+  services.getty = {
+    # Automatic login.
+    # Sign in the main user without a prompt.
+    autologinUser = vars.user.name;
 
-    # Login manager.
-    # Console login display manager.
-    greetd = {
-      # Activation state.
-      # Console greeter daemon switch.
-      enable = true;
-
-      # Interface mode.
-      # Virtual terminal greeter preference.
-      useTextGreeter = true; # TODO: Switch to `programs.regreet.enable` and remove `useTextGreeter` for GUI once the configuration is complete.
-
-      # Session launcher.
-      # Default user environment command.
-      settings.default_session.command = "${pkgs.tuigreet}/bin/tuigreet --time --remember --cmd start-hyprland";
-    };
+    # Console output.
+    # Suppress the issue banner and screen resets.
+    extraArgs = [ "--nonewline" "--noissue" "--noreset" "--noclear" ];
   };
 }

@@ -1,78 +1,99 @@
 {
-  # Project metadata.
-  # Complete system scope summary.
+  # Flake description.
+  # Summarize the project in its metadata.
   description = "Personal NixOS configuration with Hyprland and Noctalia shell dotfiles.";
 
-  # External dependencies.
-  # Flake channel input sources.
+  # Flake inputs.
+  # Declare the external sources the configuration depends on.
   inputs = {
-    # Package repository.
-    # Official NixOS distribution URL.
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    # Package source.
+    # Track the stable NixOS branch.
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
 
-    # User environment.
-    # Framework input channel source.
+    # Home Manager source.
+    # Select the matching release branch.
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
 
-  # Target outputs.
-  # Evaluated system build specifications.
+  # Flake outputs.
+  # Produce the system configuration and development shell.
   outputs = inputs@{ self, nixpkgs, home-manager, ... }: let
     # Shared variables.
-    # Configuration parameter definition set.
+    # Import common values using the nixpkgs library.
     vars = import ./lib/shared-variables.nix {
       inherit (nixpkgs) lib;
     };
 
-    # Context propagation.
-    # Shared argument attribute map.
+    # Argument set.
+    # Group the variables passed to both module systems.
     sharedArgs = {
       inherit vars;
     };
   in {
-    # Host configurations.
-    # Target machine deployment specifications.
+    # Host definition.
+    # Assemble the system named by the shared hostname.
     nixosConfigurations.${vars.hostname} = nixpkgs.lib.nixosSystem {
-      # Argument propagation.
-      # Global context parameter injection.
+      # System arguments.
+      # Pass the set to NixOS modules.
       specialArgs = sharedArgs;
 
-      # System modules.
-      # Modular component definition list.
+      # Module list.
+      # Load the system files and the Home Manager module.
       modules = [
-        # System entrypoints.
-        # Essential machine specification files.
+        # System modules.
+        # Include the main and hardware configurations.
         ./sys/configuration.nix
         ./sys/hardware-configuration.nix
 
-        # Environment integration.
-        # User space module wrapper.
+        # Home Manager module.
+        # Integrate per-user configuration into the system build.
         home-manager.nixosModules.home-manager {
-          # Integration options.
-          # User space environment attributes.
+          # Home Manager settings.
+          # Customize how the user environment is applied.
           home-manager = {
-            # Package inheritance.
-            # Global software store reuse.
+            # Package handling.
+            # Share the system nixpkgs and install into the user profile.
             useGlobalPkgs = true;
             useUserPackages = true;
 
-            # Variable scope.
-            # Argument map injection rule.
+            # User arguments.
+            # Supply the set to Home Manager modules.
             extraSpecialArgs = sharedArgs;
 
-            # Backup extension.
-            # File collision safety suffix.
+            # File backups.
+            # Rename conflicting files instead of aborting activation.
             backupFileExtension = "backup";
 
-            # User entrypoint.
-            # Profile configuration file path.
+            # User environment.
+            # Apply the home configuration to the main user.
             users.${vars.user.name} = import ./usr/home.nix;
           };
         }
       ];
+    };
+
+    # Development shells.
+    # Offer environments for working on the repository.
+    devShells = let
+      # Package set.
+      # Use the x86_64 Linux packages from nixpkgs.
+      pkgs = nixpkgs.legacyPackages.x86_64-linux;
+    in {
+      # Default shell.
+      # Check code quality before committing.
+      x86_64-linux.default = pkgs.mkShell {
+        # Analysis tools.
+        # Provide formatters and linters for Nix and shell scripts.
+        packages = with pkgs; [
+          nixfmt
+          statix
+          deadnix
+          shellcheck
+        ];
+      };
     };
   };
 }

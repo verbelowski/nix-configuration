@@ -1,21 +1,21 @@
 { lib }: {
   # Machine identity.
-  # Network node label string.
+  # Set the system hostname.
   hostname = "nixos";
 
   # Account profile.
-  # User metadata record.
+  # Define the primary user's name and email.
   user = {
     name = "vertennn";
     email = "145216301+verbelowski@users.noreply.github.com";
   };
 
   # State compatibility.
-  # Backwards migration release baseline.
-  stateVersion = "26.05";
+  # Preserve the NixOS release of the first installation.
+  stateVersion = "26.11";
 
   # Text transformation.
-  # Initial letter case conversion.
+  # Convert the first character to uppercase.
   capitalize = str: with lib.strings;
     toUpper (substring 0 1 str) + substring 1 (stringLength str - 1) str;
 }

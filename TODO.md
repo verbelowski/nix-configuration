@@ -1,0 +1,41 @@
+# TODO
+
+A list of planned changes and outstanding tasks for this configuration.
+
+`[FINAL]` marks changes to apply once the configuration is complete.
+
+## Boot
+
+- [ ] `[FINAL]` Set `boot.loader.timeout` to `0` to skip the boot menu countdown.
+
+## Gaming
+
+- [ ] Configure Steam with GameMode support.
+
+```nix
+programs.steam = {
+  package = pkgs.steam.override {
+    extraPkgs = pkgs: with pkgs; [ gamemode ];
+  };
+};
+```
+
+## Security
+
+- [ ] `[FINAL]` Remove `security.sudo.wheelNeedsPassword = false` to require password authentication for `sudo`.
+
+## Documentation
+
+- [ ] `[FINAL]` Once `timeout` is set to `0`, document in `MAINTENANCE.md` that the menu is opened by holding the `Space` key.
+
+## Completed tasks
+
+- [x] Add a `CLAUDE.md` file with project-specific instructions for Claude Code.
+- [x] Add the user to the `gamemode` group.
+- [x] Move static analysis tools (`nixfmt`, `statix`, `deadnix`, and `shellcheck`) into `devShells` in `flake.nix`.
+- [x] Remove `networking.networkmanager.logLevel = "OFF"` and use the default `WARN` level.
+- [x] Remove `system.autoUpgrade.allowReboot` to use the default value of `false`.
+- [x] Replace `documentation.enable = false` with `documentation.nixos.enable = false` to retain manual pages for all packages.
+- [x] Replace `programs.zsh.syntaxHighlighting.enable = true` with `programs.zsh.fastSyntaxHighlighting.enable = true` for `26.11`.
+- [x] Set `nix.gc.dates` to `"Wed 03:00"` and `system.autoUpgrade.dates` to `"Sun 06:00"` to separate scheduled maintenance tasks.
+- [x] Update `checks.yml` (Continuous Integration, CI) to use the development shell.

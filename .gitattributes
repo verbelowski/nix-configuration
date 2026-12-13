@@ -1,0 +1,3 @@
+# Line endings.
+# Enforce LF for recognized text files.
+* text=auto eol=lf

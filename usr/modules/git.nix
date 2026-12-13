@@ -1,109 +1,104 @@
 { vars, ... }: {
-  # Version control.
-  # Source code revision history.
+  # Git configuration.
+  # Set global version control preferences.
   programs.git = {
     # Activation state.
-    # Source management subsystem switch.
+    # Enable Git and manage its global configuration.
     enable = true;
 
-    # Option configuration.
-    # Central software workspace parameters.
+    # Global options.
+    # Apply these entries to every repository.
     settings = {
-      # Commit author.
-      # Developer identity metadata defaults.
+      # User identity.
+      # Record the author and committer information.
       user = {
-        # Author identity.
-        # User profile contact parameters.
+        # Account details.
+        # Provide the display name and email address.
         name = vars.capitalize vars.user.name;
         email = vars.user.email;
 
-        # Signature key.
-        # Public SSH file path.
+        # SSH signing.
+        # Use this public key for commit and tag signatures.
         signingKey = "~/.ssh/id_ed25519_sign.pub";
-
-        # Identity enforcement.
-        # Explicit user definition requirement.
-        useConfigOnly = true;
       };
 
-      # Directory trust.
-      # Universal path safety override.
-      safe.directory = "*";
-
-      # Signature verification.
-      # Cryptographic SSH validation parameters.
+      # Signature format.
+      # Choose SSH and point to the file of trusted signers.
       gpg = {
         format = "ssh";
         ssh.allowedSignersFile = "~/.ssh/allowed_signers";
       };
 
-      # Change verification.
-      # Automatic commit signature enforcement.
+      # Verified history.
+      # Sign new commits and annotated tags by default.
       commit.gpgSign = true;
-
-      # Release verification.
-      # Automated tag signature enforcement.
       tag.gpgSign = true;
 
-      # Core parameters.
-      # Fundamental repository execution settings.
+      # Core settings.
+      # Select the editor and convert CRLF to LF when committing.
       core = {
         editor = "nvim";
         autocrlf = "input";
       };
 
       # Initial branch.
-      # Repository creation default identifier.
+      # Start new repositories on main.
       init.defaultBranch = "main";
 
-      # Transport protocol.
-      # SSH rewrite substitution rule.
+      # GitHub transport.
+      # Rewrite HTTPS URLs to use SSH.
       url."git@github.com:".insteadOf = "https://github.com/";
 
-      # Remote cleanup.
-      # Stale branch reference removal.
+      # Fetch cleanup.
+      # Delete remote-tracking references to branches removed upstream.
       fetch.prune = true;
 
-      # History alignment.
-      # Downstream commit rebase policy.
+      # Pull strategy.
+      # Rebase local commits onto fetched changes.
       pull.rebase = true;
 
-      # Upstream publication.
-      # Remote branch push defaults.
+      # Publishing defaults.
+      # Control what is pushed and how upstreams are created.
       push = {
-        # Push behavior.
-        # Target reference transmission rules.
-        default = "simple";
+        # Upstream tracking.
+        # Link new branches to their remote on the first push.
         autoSetupRemote = true;
 
-        # Tag propagation.
-        # Associated release marker upload.
+        # Tag publishing.
+        # Include annotated tags reachable from the pushed commits.
         followTags = true;
       };
 
-      # Branch integration.
-      # Linear history rewrite parameters.
+      # History rewriting.
+      # Manage local changes and branch pointers during rebases.
       rebase = {
-        # Rebase automation.
-        # Workspace state preservation settings.
+        # Working tree preservation.
+        # Stash uncommitted changes before rebasing.
         autoStash = true;
+
+        # Rebase cleanup.
+        # Arrange fixup and squash commits automatically.
         autoSquash = true;
 
-        # Reference pointers.
-        # Stacked branch head adjustments.
+        # Reference updates.
+        # Move branches that point to commits being rebased.
         updateRefs = true;
       };
 
-      # Conflict resolution.
-      # Structural merge presentation format.
-      merge = {
-        renames = true;
-        conflictStyle = "zdiff3";
+      # Merge handling.
+      # Show the common ancestor in conflict markers.
+      merge.conflictStyle = "zdiff3";
+
+      # Change comparison.
+      # Define how Git detects and displays changes.
+      diff = {
+        algorithm = "histogram";
+        colorMoved = "default";
       };
 
-      # Difference engine.
-      # Code comparison algorithm selection.
-      diff.algorithm = "histogram";
+      # Previous resolutions.
+      # Reuse saved solutions for recurring conflicts.
+      rerere.enabled = true;
     };
   };
 }
