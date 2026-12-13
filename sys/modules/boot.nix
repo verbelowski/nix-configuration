@@ -14,8 +14,8 @@
       "quiet"
 
       # Log verbosity.
-      # Show only critical and more severe messages.
-      "loglevel=3"
+      # Show only emergency messages.
+      "loglevel=0"
 
       # Service status.
       # Hide systemd startup progress.
