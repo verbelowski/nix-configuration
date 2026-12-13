@@ -6,6 +6,7 @@
     "ahci"
     "nvme"
     "usbhid"
+    "uas"
     "usb_storage"
     "sd_mod"
   ];
@@ -17,14 +18,14 @@
   # Root filesystem.
   # Mount the system partition.
   fileSystems."/" = {
-    device = "/dev/disk/by-uuid/XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX";
+    device = "/dev/disk/by-uuid/8d9992eb-981b-4caf-b5bf-454a54330bac";
     fsType = "ext4";
   };
 
   # EFI System Partition.
   # Restrict the boot partition to root.
   fileSystems."/boot" = {
-    device = "/dev/disk/by-uuid/XXXX-XXXX";
+    device = "/dev/disk/by-uuid/97E5-505C";
     fsType = "vfat";
     options = [ "fmask=0077" "dmask=0077" ];
   };
@@ -32,7 +33,7 @@
   # Swap space.
   # Activate the designated partition.
   swapDevices = [{
-    device = "/dev/disk/by-uuid/XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX";
+    device = "/dev/disk/by-uuid/f201a623-51ac-4057-9008-ca03c660836c";
   }];
 
   # Host platform.

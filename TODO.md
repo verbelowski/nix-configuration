@@ -6,6 +6,7 @@ A list of planned changes and outstanding tasks for this configuration.
 
 ## Boot
 
+- [ ] `[FINAL]` Replace the hardware device identifiers in `hardware-configuration.nix`.
 - [ ] `[FINAL]` Set `boot.loader.timeout` to `0` to skip the boot menu countdown.
 
 ## Gaming
