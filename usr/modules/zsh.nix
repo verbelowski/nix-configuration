@@ -1,4 +1,4 @@
-{ ... }: {
+{
   # Zsh configuration.
   # Tailor the interactive shell.
   programs.zsh = {

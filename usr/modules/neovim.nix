@@ -1,4 +1,4 @@
-{ ... }: {
+{
   # Neovim configuration.
   # Customize the editor and its preferences.
   programs.neovim = {

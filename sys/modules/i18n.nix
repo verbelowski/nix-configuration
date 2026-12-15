@@ -1,4 +1,4 @@
-{ ... }: {
+{
   # Locale settings.
   # Set language and regional preferences.
   i18n = {

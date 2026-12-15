@@ -1,4 +1,4 @@
-{ ... }: {
+{
   # Hardware configuration.
   # Enable drivers and device-specific settings.
   hardware = {

@@ -1,4 +1,4 @@
-{ ... }: {
+{
   # Systemd configuration.
   # Tune policies for low memory, crashes, and logs.
   systemd = {

@@ -1,4 +1,4 @@
-{ ... }: {
+{
   # SSH configuration.
   # Define remote connections and authentication.
   programs.ssh = {

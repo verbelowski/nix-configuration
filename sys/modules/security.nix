@@ -1,4 +1,4 @@
-{ ... }: {
+{
   # Security configuration.
   # Enforce system-wide protection measures.
   security = {

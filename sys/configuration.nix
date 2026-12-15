@@ -59,6 +59,6 @@
 
     # State compatibility.
     # Match the NixOS release of the first installation.
-    stateVersion = vars.stateVersion;
+    inherit (vars) stateVersion;
   };
 }
