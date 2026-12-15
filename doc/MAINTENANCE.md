@@ -4,10 +4,20 @@ Routine commands for updating the system and maintaining the Nix store.
 
 ## Contents
 
+- [Automatic updates](#automatic-updates)
 - [Flake updates](#flake-updates)
 - [Garbage collection](#garbage-collection)
 - [Rollback](#rollback)
 - [Store optimization](#store-optimization)
+
+## Automatic updates
+
+Dependabot opens pull requests for outdated inputs in `flake.lock` every Monday. Merge them after the `Checks` workflow passes.
+
+Every Sunday at `06:00`, `system.autoUpgrade` in `sys/configuration.nix` builds `main` from GitHub and stages the next boot generation.
+
+> [!WARNING]
+> The staged generation comes from GitHub, not from `~/nix-configuration`. Push all local changes before Sunday to include them.
 
 ## Flake updates
 

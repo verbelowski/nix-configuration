@@ -20,7 +20,7 @@
     autologinUser = vars.user.name;
 
     # Console output.
-    # Suppress the issue banner and screen resets.
+    # Suppress the issue banner and screen clearing.
     extraArgs = [ "--nonewline" "--noissue" "--noreset" "--noclear" ];
   };
 }

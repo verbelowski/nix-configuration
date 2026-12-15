@@ -40,6 +40,10 @@
       # Keep the current inputs pinned instead of updating them.
       upgrade = false;
 
+      # Deployment timing.
+      # Stage the new generation for the next restart.
+      operation = "boot";
+
       # Execution schedule.
       # Run the job every Sunday.
       dates = "Sun 06:00"; # NOTE: `persistent` defaults to `true`, so missed runs are triggered on next boot.

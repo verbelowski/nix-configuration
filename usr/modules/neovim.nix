@@ -20,7 +20,7 @@
     initLua = ''
       -- Line numbering.
       -- Show absolute line numbers.
-      vim.opt.number = true;
+      vim.opt.number = true
 
       -- End-of-buffer markers.
       -- Hide the tilde characters below the last line.
@@ -36,8 +36,8 @@
       -- Mark the row under the cursor.
       vim.opt.cursorline = true
 
-      -- Undo history.
-      -- Preserve it across Neovim restarts.
+      -- Persistent undo.
+      -- Store changes on disk to revert them after a restart.
       vim.opt.undofile = true
 
       -- Search behavior.

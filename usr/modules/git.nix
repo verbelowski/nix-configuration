@@ -46,22 +46,22 @@ in {
         signingKey = "~/.ssh/id_ed25519_sign.pub";
       };
 
-      # Signature configuration.
-      # Handle SSH signatures and their verification.
+      # Cryptography backend.
+      # Prefer OpenSSH over GPG.
       gpg = {
         # Key format.
         # Select SSH keys for signing commits and tags.
         format = "ssh";
 
         # SSH integration.
-        # Configure verification and signing commands.
+        # Declare the allowed keys and the helper command.
         ssh = {
           # Signer verification.
           # Reference the list of trusted public keys.
           allowedSignersFile = "~/.ssh/allowed_signers";
 
           # Signing command.
-          # Use the wrapper to handle SSH key authentication.
+          # Unlock the key through the wrapper.
           program = lib.getExe signWrapper;
         };
       };
@@ -71,10 +71,15 @@ in {
       commit.gpgSign = true;
       tag.gpgSign = true;
 
-      # Core settings.
-      # Select the editor and convert CRLF to LF when committing.
+      # Core options.
+      # Tune editor and text conversion.
       core = {
+        # Default editor.
+        # Open commit messages in Neovim.
         editor = "nvim";
+
+        # Line endings.
+        # Convert CRLF to LF when committing.
         autocrlf = "input";
       };
 

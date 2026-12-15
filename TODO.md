@@ -32,6 +32,7 @@ programs.steam = {
 ## Completed tasks
 
 - [x] Add a `CLAUDE.md` file with project-specific instructions for Claude Code.
+- [x] Add an Automatic updates section to `MAINTENANCE.md` and update the table of contents.
 - [x] Add the user to the `gamemode` group.
 - [x] Create a local backup of SSH keys in `bak/` and exclude the directory from Git.
 - [x] Move static analysis tools (`nixfmt`, `statix`, `deadnix`, and `shellcheck`) into `devShells` in `flake.nix`.

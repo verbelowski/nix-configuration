@@ -20,7 +20,7 @@
     settings = { };
   };
 
-  # Session environment.
-  # Export Home Manager variables to UWSM.
+  # Variable forwarding.
+  # Pass Home Manager variables to the Wayland session manager.
   xdg.configFile."uwsm/env".source = "${config.home.sessionVariablesPackage}/etc/profile.d/hm-session-vars.sh";
 }

@@ -25,8 +25,8 @@
       # Use only the explicitly configured identity files.
       IdentitiesOnly = true;
 
-      # Agent integration.
-      # Load the authentication key into the SSH agent when used.
+      # Passphrase caching.
+      # Keep the unlocked key available after first use.
       AddKeysToAgent = "yes";
     };
   };

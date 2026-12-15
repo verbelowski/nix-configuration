@@ -10,8 +10,8 @@
     # Change directories by entering their names.
     autocd = true;
 
-    # Keyboard shortcuts.
-    # Use Emacs-style key bindings.
+    # Key bindings.
+    # Select the Emacs-style keymap.
     defaultKeymap = "emacs";
 
     # Environment variables.
@@ -50,7 +50,7 @@
     };
 
     # Command aliases.
-    # Provide customized variants of frequently used commands.
+    # Run power commands through sudo without wall messages.
     shellAliases = {
       reboot = "sudo reboot --no-wall";
       shutdown = "sudo shutdown --no-wall now";
