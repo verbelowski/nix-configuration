@@ -20,7 +20,7 @@
 
   # Flake outputs.
   # Produce the system configuration and development shell.
-  outputs = inputs@{ self, nixpkgs, home-manager, ... }: let
+  outputs = { nixpkgs, home-manager, ... }: let
     # Shared variables.
     # Import common values using the nixpkgs library.
     vars = import ./lib/shared-variables.nix {
