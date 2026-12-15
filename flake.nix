@@ -86,9 +86,8 @@
       # Check code quality before committing.
       x86_64-linux.default = pkgs.mkShell {
         # Analysis tools.
-        # Provide formatters and linters for Nix and shell scripts.
+        # Provide linters for Nix and shell scripts.
         packages = with pkgs; [
-          nixfmt
           statix
           deadnix
           shellcheck

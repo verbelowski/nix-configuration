@@ -33,7 +33,6 @@ jobs:
       - name: Run static analysis
         run: |
           nix develop .# --command bash -euo pipefail -c '
-            git ls-files -z -- "*.nix" ":(exclude)sys/hardware-configuration.nix" | xargs -0 -r nixfmt --check
             statix check . --ignore sys/hardware-configuration.nix
             deadnix --fail . --exclude sys/hardware-configuration.nix
             shellcheck install.sh

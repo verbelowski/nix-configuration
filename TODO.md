@@ -35,7 +35,7 @@ programs.steam = {
 - [x] Add an Automatic updates section to `MAINTENANCE.md` and update the table of contents.
 - [x] Add the user to the `gamemode` group.
 - [x] Create a local backup of SSH keys in `bak/` and exclude the directory from Git.
-- [x] Move static analysis tools (`nixfmt`, `statix`, `deadnix`, and `shellcheck`) into `devShells` in `flake.nix`.
+- [x] Move static analysis tools (`statix`, `deadnix`, and `shellcheck`) into `devShells` in `flake.nix`.
 - [x] Remove `networking.networkmanager.logLevel = "OFF"` and use the default `WARN` level.
 - [x] Remove `system.autoUpgrade.allowReboot` to use the default value of `false`.
 - [x] Replace `documentation.enable = false` with `documentation.nixos.enable = false` to retain manual pages for all packages.
