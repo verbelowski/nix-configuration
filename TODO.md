@@ -21,10 +21,6 @@ programs.steam = {
 };
 ```
 
-## Security
-
-- [ ] `[FINAL]` Remove `security.sudo.wheelNeedsPassword = false` to require password authentication for `sudo`.
-
 ## Documentation
 
 - [ ] `[FINAL]` Once `timeout` is set to `0`, document in `MAINTENANCE.md` that the menu is opened by holding the `Space` key.
@@ -37,6 +33,7 @@ programs.steam = {
 - [x] Create a local backup of SSH keys in `bak/` and exclude the directory from Git.
 - [x] Move static analysis tools (`statix`, `deadnix`, and `shellcheck`) into `devShells` in `flake.nix`.
 - [x] Remove `networking.networkmanager.logLevel = "OFF"` and use the default `WARN` level.
+- [x] Remove `security.sudo.wheelNeedsPassword = false` to require password authentication for `sudo`.
 - [x] Remove `system.autoUpgrade.allowReboot` to use the default value of `false`.
 - [x] Replace `documentation.enable = false` with `documentation.nixos.enable = false` to retain manual pages for all packages.
 - [x] Replace `programs.zsh.syntaxHighlighting.enable = true` with `programs.zsh.fastSyntaxHighlighting.enable = true` for `26.11`.

@@ -13,12 +13,18 @@
     # Script contents.
     # Authenticate with the agent before signing.
     text = ''
+      # Key location.
+      # Point to the pair in the SSH directory.
       key="$HOME/.ssh/id_ed25519_sign"
 
+      # Request filter.
+      # Act only on signature creation, not verification.
       if [ "''${2:-}" = sign ]; then
         ssh-add -T "$key.pub" 2>/dev/null || ssh-add "$key" </dev/tty
       fi
 
+      # Command handoff.
+      # Replace this process with ssh-keygen, keeping Git's arguments.
       exec ssh-keygen "$@"
     '';
   };
@@ -71,17 +77,9 @@ in {
       commit.gpgSign = true;
       tag.gpgSign = true;
 
-      # Core options.
-      # Tune editor and text conversion.
-      core = {
-        # Default editor.
-        # Open commit messages in Neovim.
-        editor = "nvim";
-
-        # Line endings.
-        # Convert CRLF to LF when committing.
-        autocrlf = "input";
-      };
+      # Line endings.
+      # Convert CRLF to LF when committing.
+      core.autocrlf = "input";
 
       # Initial branch.
       # Start new repositories on main.

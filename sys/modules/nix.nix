@@ -1,4 +1,4 @@
-{ vars, ... }: {
+{
   # Nix configuration.
   # Control package management and store maintenance.
   nix = {
@@ -28,10 +28,6 @@
       # Experimental features.
       # Activate the modern CLI and flake support.
       experimental-features = [ "nix-command" "flakes" ];
-
-      # Trusted users.
-      # Grant the main user elevated Nix daemon privileges.
-      trusted-users = [ vars.user.name ];
 
       # Connection timeout.
       # Abort attempts after five seconds.

@@ -39,6 +39,7 @@ Ask before doing any of the following:
 - **`install.sh`**: mirror every change in `doc/INSTALLATION.md`, and do not expand the script beyond the steps it covers.
 - **Username**: update it in `install.sh` and `doc/INSTALLATION.md` when `vars.user.name` changes.
 - **Garbage collection**: update `doc/MAINTENANCE.md` when the schedule or retention in `sys/modules/nix.nix` changes.
+- **Automatic updates**: keep the schedules in `doc/MAINTENANCE.md` aligned with `sys/configuration.nix` and `.github/dependabot.yml`.
 - **README**: update the repository structure tree when adding or removing a file.
 
 ## Working style

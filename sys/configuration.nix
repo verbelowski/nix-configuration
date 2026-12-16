@@ -37,7 +37,7 @@
       enable = true;
 
       # Upgrade mode.
-      # Keep the current inputs pinned instead of updating them.
+      # Build with the inputs pinned in the lock file.
       upgrade = false;
 
       # Deployment timing.

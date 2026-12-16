@@ -81,7 +81,7 @@ This configuration targets a Lenovo IdeaCentre Gaming 5 desktop:
 │   │       # Verify configuration and code quality.
 │   └── dependabot.yml
 │       # Dependency updates.
-│       # Monitor GitHub Actions for new versions.
+│       # Monitor GitHub Actions and flake inputs for new versions.
 ├── doc
 │   ├── CONTRIBUTING.md
 │   │   # Commenting guidelines.
