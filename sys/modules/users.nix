@@ -18,7 +18,7 @@
       description = vars.capitalize vars.user.name;
 
       # Group membership.
-      # Assign this user additional system privileges.
+      # Add the user to the required system groups.
       extraGroups = [ "wheel" "networkmanager" "gamemode" ];
     };
   };

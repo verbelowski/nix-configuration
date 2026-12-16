@@ -17,10 +17,6 @@
     # Make selected tools and applications available.
     packages = with pkgs; [ ];
 
-    # Session environment.
-    # Define values inherited by user sessions.
-    sessionVariables.NIXOS_OZONE_WL = "1";
-
     # State compatibility.
     # Match the NixOS release of the first installation.
     inherit (vars) stateVersion;

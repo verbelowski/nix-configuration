@@ -13,8 +13,8 @@
     # Script contents.
     # Authenticate with the agent before signing.
     text = ''
-      # Key location.
-      # Point to the pair in the SSH directory.
+      # Signing key.
+      # Point to the SSH identity file.
       key="$HOME/.ssh/id_ed25519_sign"
 
       # Request filter.
@@ -67,7 +67,7 @@ in {
           allowedSignersFile = "~/.ssh/allowed_signers";
 
           # Signing command.
-          # Unlock the key through the wrapper.
+          # Add the identity to the SSH agent when needed.
           program = lib.getExe signWrapper;
         };
       };
@@ -78,7 +78,7 @@ in {
       tag.gpgSign = true;
 
       # Line endings.
-      # Convert CRLF to LF when committing.
+      # Convert CRLF to LF when staging files.
       core.autocrlf = "input";
 
       # Initial branch.

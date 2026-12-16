@@ -11,11 +11,8 @@ A list of planned changes and outstanding tasks for this configuration.
 
 ## Desktop
 
-- [ ] Replace Hyprland with Niri.
-  - [ ] Review whether `environment.sessionVariables` and `home.sessionVariables` are still needed.
-  - [ ] Update `hardware.nix` and replace `hyprland.nix` with `niri.nix`.
-  - [ ] Update the `Project Structure`, `Keybindings`, and `References` sections in `README.md`.
-  - [ ] Update the project descriptions in `flake.nix` and `README.md`.
+- [ ] `[FINAL]` Remove `wayland.windowManager.niri.enableDefaultConfig` once the custom Niri configuration is complete.
+- [ ] `[FINAL]` Update the `Keybindings` section in `README.md` to reflect the actual shortcuts used in the configuration.
 
 ## Gaming
 
@@ -31,7 +28,7 @@ programs.steam = {
 
 ## Documentation
 
-- [ ] `[FINAL]` Once `timeout` is set to `0`, document in `MAINTENANCE.md` that the menu is opened by holding the `Space` key.
+- [ ] `[FINAL]` Once `boot.loader.timeout` is set to `0`, document in `MAINTENANCE.md` that the menu is opened by holding the `Space` key.
 
 ## Completed tasks
 
@@ -46,5 +43,10 @@ programs.steam = {
 - [x] Remove `system.autoUpgrade.allowReboot` to use the default value of `false`.
 - [x] Replace `documentation.enable = false` with `documentation.nixos.enable = false` to retain manual pages for all packages.
 - [x] Replace `programs.zsh.syntaxHighlighting.enable = true` with `programs.zsh.fastSyntaxHighlighting.enable = true` for `26.11`.
+- [x] Replace Hyprland with Niri.
+  - [x] Review whether `environment.sessionVariables` and `home.sessionVariables` are still needed.
+  - [x] Update `hardware.nix` and replace `hyprland.nix` with `niri.nix`.
+  - [x] Update the `Project Structure`, `Keybindings`, and `References` sections in `README.md`.
+  - [x] Update the project descriptions in `flake.nix` and `README.md`.
 - [x] Set `nix.gc.dates` to `"Wed 03:00"` and `system.autoUpgrade.dates` to `"Sun 06:00"` to separate scheduled maintenance tasks.
 - [x] Update `checks.yml` (Continuous Integration, CI) to use the development shell.

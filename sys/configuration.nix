@@ -15,14 +15,9 @@
     # Session environment.
     # Define values inherited by system sessions.
     sessionVariables = {
-      # Graphics drivers.
-      # Set NVIDIA as the default provider.
-      LIBVA_DRIVER_NAME = "nvidia";
-      __GLX_VENDOR_LIBRARY_NAME = "nvidia";
-
-      # Decoding backend.
-      # Select direct NVIDIA integration.
-      NVD_BACKEND = "direct";
+      # Driver selection.
+      # Use NVIDIA for hardware video acceleration.
+      LIBVA_DRIVER_NAME = "nvidia"; # TODO: Keep this attribute set for future additions.
     };
   };
 

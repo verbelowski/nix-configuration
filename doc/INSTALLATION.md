@@ -199,7 +199,7 @@ environment.systemPackages = with pkgs; [ git ];
 
 ### 9. Install
 
-`nixos-install` prompts for the root password. Use `--no-root-passwd` to skip it, then set the regular user's password:
+`nixos-install` prompts for the root password. After installation, set the regular user's password:
 
 ```bash
 nixos-install

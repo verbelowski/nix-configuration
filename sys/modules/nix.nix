@@ -3,7 +3,7 @@
   # Control package management and store maintenance.
   nix = {
     # Legacy channels.
-    # Rely on flake inputs instead.
+    # Prefer flake inputs instead.
     channel.enable = false;
 
     # Garbage collection.

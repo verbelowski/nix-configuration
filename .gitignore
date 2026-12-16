@@ -8,5 +8,5 @@
 *.sw?
 
 # Local backups.
-# Preserve copies of SSH keys.
+# Keep copies of SSH keys.
 bak/

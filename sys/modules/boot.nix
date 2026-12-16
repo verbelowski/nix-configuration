@@ -51,7 +51,7 @@
       "page_alloc.shuffle=1"
 
       # Syscall hardening.
-      # Randomize the kernel stack offset on every call.
+      # Randomize the kernel stack offset on system calls.
       "randomize_kstack_offset=on"
 
       # Diagnostic interface.
@@ -77,7 +77,7 @@
       "sctp"
 
       # Cluster communication.
-      # Ignore RDS and TIPC networking.
+      # Disable the RDS and TIPC protocols.
       "rds"
       "tipc"
 
@@ -90,7 +90,7 @@
       "x25"
 
       # Specialized networking.
-      # Leave out IEEE 802.15.4, CAN, and ATM.
+      # Exclude IEEE 802.15.4, CAN, and ATM support.
       "af_802154"
       "can"
       "atm"
@@ -105,12 +105,12 @@
       "jffs2"
 
       # Niche filesystems.
-      # Bypass the FreeVxFS and GFS2 code.
+      # Block the FreeVxFS and GFS2 filesystems.
       "freevxfs"
       "gfs2"
 
       # Apple volumes.
-      # Omit the HFS and HFS+ filesystems.
+      # Prevent HFS and HFS+ filesystem support.
       "hfs"
       "hfsplus"
 
@@ -130,7 +130,7 @@
       "thunderbolt"
 
       # Virtual devices.
-      # Suppress the video test module.
+      # Suppress the video capture driver.
       "vivid"
     ];
 

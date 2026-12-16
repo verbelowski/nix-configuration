@@ -51,15 +51,15 @@
   # Install the graphical environment and gaming tools.
   programs = {
     # Wayland compositor.
-    # Set up the Hyprland session.
-    hyprland = {
+    # Set up the Niri session.
+    niri = {
       # Activation state.
-      # Enable the Hyprland compositor.
+      # Enable the Niri compositor.
       enable = true;
 
-      # Session management.
-      # Launch Hyprland through the UWSM.
-      withUWSM = true;
+      # File chooser.
+      # Select GTK as the portal backend.
+      useNautilus = false;
     };
 
     # Game performance.

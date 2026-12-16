@@ -139,12 +139,12 @@ This configuration targets a Lenovo IdeaCentre Gaming 5 desktop:
 │   │   ├── git.nix
 │   │   │   # Version control.
 │   │   │   # Track changes and sign commits.
-│   │   ├── hyprland.nix
-│   │   │   # Window layout.
-│   │   │   # Arrange windows and desktop behavior.
 │   │   ├── neovim.nix
 │   │   │   # Text editor.
 │   │   │   # Personalize editing tools and workflows.
+│   │   ├── niri.nix
+│   │   │   # Window layout.
+│   │   │   # Arrange windows and desktop behavior.
 │   │   ├── ssh.nix
 │   │   │   # Remote access.
 │   │   │   # Authenticate connections with SSH keys.
@@ -200,10 +200,11 @@ For a clean installation, follow [INSTALLATION.md](doc/INSTALLATION.md). For rou
 
 Only bindings relevant to working on this configuration are listed here.
 
-Hyprland:
+Niri:
 
-- **Ctrl+Q**: open a terminal.
-- **Ctrl+M**: switch to a TTY.
+- **Super+T**: open a terminal.
+- **Super+D**: open the application launcher.
+- **Super+Shift+E**: exit the session.
 - **Ctrl+Alt+F1-F6**: switch between virtual consoles.
 
 Neovim:
@@ -228,7 +229,7 @@ Distributed under the terms of the MIT License. See [LICENSE](LICENSE).
 - Nix: [File Reference](https://nix.dev/reference/nix-manual)
 - NixOS: [Options Search](https://search.nixos.org/options?channel=26.11) | [Manual](https://nixos.org/manual/nixos/stable/)
 - Home Manager: [NixOS Settings](https://home-manager.dev/manual/26.11/nixos-options.xhtml)
-- Hyprland: [Compositor Wiki](https://wiki.hypr.land/)
+- Niri: [Compositor Wiki](https://niri-wm.github.io/niri/)
 - Noctalia: [Shell Documentation](https://docs.noctalia.dev/)
 - Zsh: [Runtime Parameters](https://zsh.sourceforge.io/Doc/Release/Options.html)
 - Git: [Configuration Variables](https://git-scm.com/docs/git-config)

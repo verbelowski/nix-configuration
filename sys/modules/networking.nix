@@ -8,7 +8,12 @@
 
     # DNS servers.
     # Specify Quad9 resolver addresses.
-    nameservers = [ "9.9.9.9" "149.112.112.112" "2620:fe::fe" "2620:fe::9" ];
+    nameservers = [
+      "9.9.9.9#dns.quad9.net"
+      "149.112.112.112#dns.quad9.net"
+      "2620:fe::fe#dns.quad9.net"
+      "2620:fe::9#dns.quad9.net"
+    ];
 
     # Connection management.
     # Configure wired and wireless interfaces.
