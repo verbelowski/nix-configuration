@@ -8,7 +8,7 @@
   <!-- Project identity. -->
   <!-- Display the repository name and description. -->
   <h3>nix-configuration</h3>
-  <p>Personal NixOS configuration with Hyprland and Noctalia shell dotfiles.</p>
+  <p>Personal NixOS configuration with Niri and Noctalia shell dotfiles.</p>
 
   <!-- Color scheme. -->
   <!-- Illustrate the desktop appearance. -->

@@ -1,7 +1,7 @@
 {
   # Flake description.
   # Summarize the project in its metadata.
-  description = "Personal NixOS configuration with Hyprland and Noctalia shell dotfiles.";
+  description = "Personal NixOS configuration with Niri and Noctalia shell dotfiles.";
 
   # Flake inputs.
   # Declare the external sources the configuration depends on.

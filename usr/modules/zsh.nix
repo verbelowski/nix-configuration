@@ -14,13 +14,6 @@
     # Select the Emacs-style keymap.
     defaultKeymap = "emacs";
 
-    # Environment variables.
-    # Set Neovim as the preferred text editor.
-    envExtra = ''
-      export EDITOR=nvim
-      export VISUAL=nvim
-    '';
-
     # Syntax highlighting.
     # Mark commands and their components as they are entered.
     fastSyntaxHighlighting.enable = true;

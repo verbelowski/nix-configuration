@@ -29,6 +29,10 @@
       # Use NVIDIA's open-source implementation.
       open = true; # NOTE: The driver version defaults to `stable` unless `datacenter.enable` is `true`.
 
+      # Settings utility.
+      # Disable the graphical NVIDIA configuration tool.
+      nvidiaSettings = false;
+
       # Sleep recovery.
       # Preserve video memory across suspend and resume.
       powerManagement.enable = true;

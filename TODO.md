@@ -9,6 +9,14 @@ A list of planned changes and outstanding tasks for this configuration.
 - [ ] `[FINAL]` Replace the hardware device identifiers in `hardware-configuration.nix`.
 - [ ] `[FINAL]` Set `boot.loader.timeout` to `0` to skip the boot menu countdown.
 
+## Desktop
+
+- [ ] Replace Hyprland with Niri.
+  - [ ] Review whether `environment.sessionVariables` and `home.sessionVariables` are still needed.
+  - [ ] Update `hardware.nix` and replace `hyprland.nix` with `niri.nix`.
+  - [ ] Update the `Project Structure`, `Keybindings`, and `References` sections in `README.md`.
+  - [ ] Update the project descriptions in `flake.nix` and `README.md`.
+
 ## Gaming
 
 - [ ] Configure Steam with GameMode support.
@@ -31,6 +39,7 @@ programs.steam = {
 - [x] Add an Automatic updates section to `MAINTENANCE.md` and update the table of contents.
 - [x] Add the user to the `gamemode` group.
 - [x] Create a local backup of SSH keys in `bak/` and exclude the directory from Git.
+- [x] Disable `hardware.nvidia.nvidiaSettings` to avoid installing an unnecessary X11 configuration tool.
 - [x] Move static analysis tools (`statix`, `deadnix`, and `shellcheck`) into `devShells` in `flake.nix`.
 - [x] Remove `networking.networkmanager.logLevel = "OFF"` and use the default `WARN` level.
 - [x] Remove `security.sudo.wheelNeedsPassword = false` to require password authentication for `sudo`.
