@@ -16,6 +16,23 @@
 
     # Niri settings.
     # Declare compositor preferences and keybindings.
-    settings = { /* ... */ };
+    settings = {
+      input = {
+        keyboard = {
+          xkb.layout = "pl";
+          repeat-delay = 250;
+          repeat-rate = 30;
+        };
+
+        mouse = {
+          accel-profile = "flat";
+          accel-speed = 0.0;
+        };
+
+        focus-follows-mouse = { };
+      };
+
+      # TODO: More soon...
+    };
   };
 }
