@@ -27,6 +27,17 @@ programs.steam = {
 };
 ```
 
+- [ ] Enable VRR for Steam games in `wayland.windowManager.niri.settings._children`.
+
+```nix
+{
+  window-rule = {
+    match._props.app-id = "^steam_app_";
+    variable-refresh-rate = true;
+  };
+}
+```
+
 ## Documentation
 
 - [ ] `[FINAL]` Once `boot.loader.timeout` is set to `0`, document in `MAINTENANCE.md` that the menu is opened by holding the `Space` key.

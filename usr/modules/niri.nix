@@ -14,9 +14,11 @@
     # Use the package selected by the NixOS module.
     portalPackage = null;
 
-    # Niri settings.
-    # Declare compositor preferences and keybindings.
+    # Desktop environment.
+    # Customize the Niri compositor.
     settings = {
+      # Input devices.
+      # Configure the keyboard and mouse.
       input = {
         keyboard = {
           xkb.layout = "pl";
@@ -24,15 +26,36 @@
           repeat-rate = 30;
         };
 
-        mouse = {
-          accel-profile = "flat";
-          accel-speed = 0.0;
-        };
+        mouse.accel-profile = "flat";
+        focus-follows-mouse._props.max-scroll-amount = "0%";
 
-        focus-follows-mouse = { };
+        disable-power-key-handling = { };
       };
 
-      # TODO: More soon...
+      # Monitor layouts.
+      # Arrange both screens and limit VRR to games.
+      _children = [
+        {
+          output = {
+            _args = [ "DP-1" ];
+            mode = "1920x1080@179.998";
+            position._props = { x = 1080; y = 0; };
+            variable-refresh-rate._props.on-demand = true;
+            focus-at-startup = { };
+          };
+        }
+        {
+          output = {
+            _args = [ "HDMI-A-1" ];
+            mode = "1920x1080@74.986";
+            transform = "90";
+            position._props = { x = 0; y = -420; };
+            layout.default-column-width.proportion = 1.0;
+          };
+        }
+      ];
+
+      gestures.hot-corners.off = { };
     };
   };
 }

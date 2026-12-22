@@ -1,6 +1,6 @@
 # Commenting guidelines
 
-This is a personal configuration, and I do not expect contributions. These guidelines describe the comment style of its Nix files and documentation. They do not apply to `install.sh`, which uses detailed block comments instead.
+This is a personal configuration, and I do not expect contributions. These guidelines describe comment conventions in Nix files and documentation. `install.sh` uses detailed block comments, while `usr/modules/niri.nix` uses comments to describe each section.
 
 ## Rules
 

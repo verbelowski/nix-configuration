@@ -1,13 +1,13 @@
 {
   # Locale settings.
-  # Configure language and regional preferences.
+  # Configure language and regional conventions.
   i18n = {
     # Default locale.
     # Use US English as the system language.
     defaultLocale = "en_US.UTF-8";
 
     # Regional formats.
-    # Follow Polish conventions for dates, numbers, and units.
+    # Follow Polish standards for dates, numbers, and units.
     extraLocaleSettings = {
       LC_ADDRESS = "pl_PL.UTF-8";
       LC_IDENTIFICATION = "pl_PL.UTF-8";
