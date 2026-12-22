@@ -4,11 +4,11 @@
   assert builtins.pathExists dir;
 let
   # Directory entries.
-  # Read what the target path contains.
+  # Read the contents of the target path.
   dirEntries = builtins.readDir dir;
 
-  # File filtering.
-  # Select regular entries with the Nix extension.
+  # Extension filtering.
+  # Match files by their suffix.
   isNixFile = name: builtins.match ".*\\.nix$" name != null;
   isRegularNixFile = name: dirEntries.${name} == "regular" && isNixFile name;
 in

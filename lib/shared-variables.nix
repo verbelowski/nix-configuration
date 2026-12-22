@@ -11,10 +11,10 @@
   };
 
   # State compatibility.
-  # Preserve the NixOS release of the first installation.
+  # Keep the original NixOS release version.
   stateVersion = "26.11";
 
-  # Text transformation.
+  # Text capitalization.
   # Convert the first character to uppercase.
   capitalize = str: with lib.strings;
     toUpper (substring 0 1 str) + substring 1 (stringLength str - 1) str;

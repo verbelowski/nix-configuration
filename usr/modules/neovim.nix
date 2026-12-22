@@ -2,7 +2,7 @@
   # Neovim configuration.
   # Customize the editor and its preferences.
   programs.neovim = {
-    # Activation state.
+    # Program activation.
     # Enable the Neovim editor.
     enable = true;
 
@@ -27,7 +27,7 @@
       vim.opt.fillchars = { eob = " " }
 
       -- Indentation style.
-      -- Use two spaces instead of tab characters.
+      -- Use two spaces instead of tabs.
       vim.opt.tabstop = 2
       vim.opt.shiftwidth = 2
       vim.opt.expandtab = true

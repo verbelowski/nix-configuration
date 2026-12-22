@@ -1,31 +1,31 @@
 { pkgs, vars, ... }: {
   # Module imports.
-  # Load every module from the system directory.
+  # Load each file from the system directory.
   imports = import ../lib/import-modules.nix {
     dir = ../sys/modules;
   };
 
-  # Environment configuration.
-  # Provide system-wide software and session settings.
+  # System configuration.
+  # Provide software and machine-wide settings.
   environment = {
     # Installed software.
     # Make selected tools and applications available.
-    systemPackages = with pkgs; [ ];
+    systemPackages = with pkgs; [ /* ... */ ];
 
     # Session environment.
-    # Define values inherited by system sessions.
+    # Export variables for all users at login.
     sessionVariables = {
       # Driver selection.
-      # Use NVIDIA for hardware video acceleration.
-      LIBVA_DRIVER_NAME = "nvidia"; # TODO: Keep this attribute set for future additions.
+      # Use NVDEC for hardware video decoding.
+      LIBVA_DRIVER_NAME = "nvidia"; # NOTE: The `nvidia-vaapi-driver` package translates VA-API calls, without encoding support.
     };
   };
 
   # System maintenance.
-  # Manage update scheduling and release tracking.
+  # Configure automatic upgrades and state compatibility.
   system = {
     # Automatic upgrades.
-    # Rebuild the system from the remote flake on a schedule.
+    # Rebuild the system from the remote flake.
     autoUpgrade = {
       # Activation state.
       # Enable the systemd timer.
@@ -41,10 +41,10 @@
 
       # Execution schedule.
       # Run the job every Sunday.
-      dates = "Sun 06:00"; # NOTE: `persistent` defaults to `true`, so missed runs are triggered on next boot.
+      dates = "Sun 06:00"; # NOTE: Missed upgrade runs are triggered on the next boot because `persistent` defaults to `true`.
 
       # Flake target.
-      # Specify the configuration to upgrade.
+      # Select the configuration to upgrade.
       flake = "github:verbelowski/nix-configuration#${vars.hostname}";
 
       # Compiler output.

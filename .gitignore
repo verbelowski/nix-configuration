@@ -7,6 +7,6 @@
 # Exclude temporary Neovim data.
 *.sw?
 
-# Local backups.
-# Keep copies of SSH keys.
+# Credential backups.
+# Ignore stored copies of SSH keys.
 bak/

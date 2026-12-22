@@ -103,19 +103,19 @@ This configuration targets a Lenovo IdeaCentre Gaming 5 desktop:
 │   ├── modules
 │   │   ├── boot.nix
 │   │   │   # Boot configuration.
-│   │   │   # Select the bootloader and kernel.
+│   │   │   # Configure the kernel and bootloader.
 │   │   ├── console.nix
 │   │   │   # Terminal preferences.
-│   │   │   # Customize the console appearance and behavior.
+│   │   │   # Customize the virtual console and autologin.
 │   │   ├── hardware.nix
 │   │   │   # Hardware and desktop.
-│   │   │   # Enable drivers, the compositor, and gaming tools.
+│   │   │   # Enable drivers, key remapping, the compositor, and gaming tools.
 │   │   ├── i18n.nix
 │   │   │   # Regional settings.
 │   │   │   # Set language, locale, and time zone.
 │   │   ├── networking.nix
-│   │   │   # Network connectivity.
-│   │   │   # Manage wired and wireless connections.
+│   │   │   # Network services.
+│   │   │   # Manage connections and encrypted domain name resolution.
 │   │   ├── nix.nix
 │   │   │   # Package management.
 │   │   │   # Control package builds and store cleanup.
@@ -130,7 +130,7 @@ This configuration targets a Lenovo IdeaCentre Gaming 5 desktop:
 │   │       # Assign shells and group memberships.
 │   ├── configuration.nix
 │   │   # System definition.
-│   │   # Declare the modules used by NixOS.
+│   │   # Declare packages, variables, and automatic upgrades.
 │   └── hardware-configuration.nix
 │       # Hardware detection.
 │       # Specify filesystem mounts and device settings.
@@ -141,10 +141,10 @@ This configuration targets a Lenovo IdeaCentre Gaming 5 desktop:
 │   │   │   # Track changes and sign commits.
 │   │   ├── neovim.nix
 │   │   │   # Text editor.
-│   │   │   # Personalize editing tools and workflows.
+│   │   │   # Personalize editor options and command aliases.
 │   │   ├── niri.nix
 │   │   │   # Window layout.
-│   │   │   # Arrange windows and desktop behavior.
+│   │   │   # Activate the compositor with default bindings.
 │   │   ├── ssh.nix
 │   │   │   # Remote access.
 │   │   │   # Authenticate connections with SSH keys.
@@ -152,8 +152,8 @@ This configuration targets a Lenovo IdeaCentre Gaming 5 desktop:
 │   │       # Command shell.
 │   │       # Enhance the interactive terminal experience.
 │   └── home.nix
-│       # Home environment.
-│       # Assemble the Home Manager modules.
+│       # User profile.
+│       # Combine the Home Manager modules.
 ├── .editorconfig
 │   # Editor rules.
 │   # Standardize file formatting options.
@@ -162,7 +162,7 @@ This configuration targets a Lenovo IdeaCentre Gaming 5 desktop:
 │   # Define how Git treats repository files.
 ├── .gitignore
 │   # Excluded paths.
-│   # Keep temporary files out of version control.
+│   # Keep build outputs and backups out of version control.
 ├── CLAUDE.md
 │   # Assistant instructions.
 │   # Guide Claude Code through the repository.

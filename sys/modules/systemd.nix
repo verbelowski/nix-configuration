@@ -1,6 +1,6 @@
 {
   # Systemd configuration.
-  # Tune policies for low memory, crashes, and logs.
+  # Address resource pressure and process failures.
   systemd = {
     # Memory protection.
     # Watch system and user slices.
@@ -14,8 +14,8 @@
     coredump.enable = false;
   };
 
-  # Journal configuration.
-  # Set log storage and retention limits.
+  # Journal settings.
+  # Configure log storage and retention limits.
   services.journald.settings.Journal = {
     # Storage mode.
     # Keep logs in memory only.

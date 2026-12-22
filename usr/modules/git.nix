@@ -1,6 +1,6 @@
 { lib, pkgs, vars, ... }: let
   # Signing wrapper.
-  # Load the private key into the agent when needed.
+  # Load the private key into the agent when required.
   signWrapper = pkgs.writeShellApplication {
     # Executable name.
     # Identify the generated shell command.
@@ -17,27 +17,27 @@
       # Point to the SSH identity file.
       key="$HOME/.ssh/id_ed25519_sign"
 
-      # Request filter.
-      # Act only on signature creation, not verification.
+      # Operation filter.
+      # Run only when creating signatures.
       if [ "''${2:-}" = sign ]; then
         ssh-add -T "$key.pub" 2>/dev/null || ssh-add "$key" </dev/tty
       fi
 
       # Command handoff.
-      # Replace this process with ssh-keygen, keeping Git's arguments.
+      # Replace this process with ssh-keygen and pass Git's arguments.
       exec ssh-keygen "$@"
     '';
   };
 in {
   # Git configuration.
-  # Set global version control preferences.
+  # Set version control settings.
   programs.git = {
-    # Activation state.
-    # Enable Git and manage its global configuration.
+    # Program activation.
+    # Enable Git versioning.
     enable = true;
 
-    # Global options.
-    # Apply these entries to every repository.
+    # Global defaults.
+    # Share these settings across repositories.
     settings = {
       # User identity.
       # Record the author and committer information.
@@ -56,7 +56,7 @@ in {
       # Prefer OpenSSH over GPG.
       gpg = {
         # Key format.
-        # Select SSH keys for signing commits and tags.
+        # Select the SSH method for commit and tag signatures.
         format = "ssh";
 
         # SSH integration.
@@ -105,7 +105,7 @@ in {
         autoSetupRemote = true;
 
         # Tag publishing.
-        # Include annotated tags reachable from the pushed commits.
+        # Include annotated versions reachable from the pushed commits.
         followTags = true;
       };
 
@@ -125,7 +125,7 @@ in {
         updateRefs = true;
       };
 
-      # Merge handling.
+      # Merge display.
       # Show the common ancestor in conflict markers.
       merge.conflictStyle = "zdiff3";
 

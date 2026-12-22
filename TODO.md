@@ -1,6 +1,6 @@
 # TODO
 
-A list of planned changes and outstanding tasks for this configuration.
+A list of planned improvements, outstanding tasks, and completed changes for this configuration.
 
 `[FINAL]` marks changes to apply once the configuration is complete.
 
@@ -9,10 +9,11 @@ A list of planned changes and outstanding tasks for this configuration.
 - [ ] `[FINAL]` Replace the hardware device identifiers in `hardware-configuration.nix`.
 - [ ] `[FINAL]` Set `boot.loader.timeout` to `0` to skip the boot menu countdown.
 
-## Desktop
+## Compositor
 
 - [ ] `[FINAL]` Remove `wayland.windowManager.niri.enableDefaultConfig` once the custom Niri configuration is complete.
 - [ ] `[FINAL]` Update the `Keybindings` section in `README.md` to reflect the actual shortcuts used in the configuration.
+- [ ] Recheck Niri's VRAM usage after NVIDIA driver updates and reassess the need for the documented heap-reuse workaround.
 
 ## Gaming
 
@@ -32,6 +33,8 @@ programs.steam = {
 
 ## Completed tasks
 
+### NixOS
+
 - [x] Add a `CLAUDE.md` file with project-specific instructions for Claude Code.
 - [x] Add an Automatic updates section to `MAINTENANCE.md` and update the table of contents.
 - [x] Add the user to the `gamemode` group.
@@ -43,10 +46,14 @@ programs.steam = {
 - [x] Remove `system.autoUpgrade.allowReboot` to use the default value of `false`.
 - [x] Replace `documentation.enable = false` with `documentation.nixos.enable = false` to retain manual pages for all packages.
 - [x] Replace `programs.zsh.syntaxHighlighting.enable = true` with `programs.zsh.fastSyntaxHighlighting.enable = true` for `26.11`.
+- [x] Set `nix.gc.dates` to `"Wed 03:00"` and `system.autoUpgrade.dates` to `"Sun 06:00"` to separate scheduled maintenance tasks.
+- [x] Set `services.resolved.settings.Resolve.Domains` to `[ "~." ]` to disable DNS search domains.
+- [x] Update `checks.yml` (Continuous Integration, CI) to use the development shell.
+
+### Niri
+
 - [x] Replace Hyprland with Niri.
   - [x] Review whether `environment.sessionVariables` and `home.sessionVariables` are still needed.
   - [x] Update `hardware.nix` and replace `hyprland.nix` with `niri.nix`.
   - [x] Update the `Project Structure`, `Keybindings`, and `References` sections in `README.md`.
   - [x] Update the project descriptions in `flake.nix` and `README.md`.
-- [x] Set `nix.gc.dates` to `"Wed 03:00"` and `system.autoUpgrade.dates` to `"Sun 06:00"` to separate scheduled maintenance tasks.
-- [x] Update `checks.yml` (Continuous Integration, CI) to use the development shell.

@@ -2,8 +2,8 @@
   # Niri configuration.
   # Manage the scrollable-tiling compositor.
   wayland.windowManager.niri = {
-    # Activation state.
-    # Enable the Niri compositor.
+    # Program activation.
+    # Enable the Niri session.
     enable = true;
 
     # Default bindings.
@@ -11,11 +11,11 @@
     enableDefaultConfig = true;
 
     # Portal ownership.
-    # Defer package selection to the NixOS module.
+    # Use the package selected by the NixOS module.
     portalPackage = null;
 
     # Niri settings.
     # Declare compositor preferences and keybindings.
-    settings = { };
+    settings = { /* ... */ };
   };
 }

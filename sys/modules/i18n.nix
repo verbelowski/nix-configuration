@@ -1,6 +1,6 @@
 {
   # Locale settings.
-  # Set language and regional preferences.
+  # Configure language and regional preferences.
   i18n = {
     # Default locale.
     # Use US English as the system language.

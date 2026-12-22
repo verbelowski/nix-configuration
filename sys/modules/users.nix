@@ -1,6 +1,6 @@
 { pkgs, vars, ... }: {
   # User configuration.
-  # Specify account and shell preferences.
+  # Set defaults for accounts and login shells.
   users = {
     # Default shell.
     # Use Zsh for users without an explicit choice.
@@ -14,7 +14,7 @@
       isNormalUser = true;
 
       # User description.
-      # Set the display name for the account.
+      # Provide the account's display name.
       description = vars.capitalize vars.user.name;
 
       # Group membership.

@@ -23,7 +23,7 @@
   };
 
   # EFI System Partition.
-  # Restrict the boot partition to root.
+  # Limit access to boot files to root.
   fileSystems."/boot" = {
     device = "/dev/disk/by-uuid/97E5-505C";
     fsType = "vfat";

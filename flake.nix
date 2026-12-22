@@ -6,12 +6,12 @@
   # Flake inputs.
   # Declare the external sources the configuration depends on.
   inputs = {
-    # Package source.
-    # Track the stable NixOS branch.
+    # Nixpkgs release.
+    # Follow the NixOS stable branch.
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
 
-    # Home Manager source.
-    # Align with the corresponding release.
+    # Home Manager release.
+    # Match the corresponding NixOS version.
     home-manager = {
       url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -22,7 +22,7 @@
   # Produce the system configuration and development shell.
   outputs = { nixpkgs, home-manager, ... }: let
     # Shared variables.
-    # Import common values using the nixpkgs library.
+    # Import common values from a separate file.
     vars = import ./lib/shared-variables.nix {
       inherit (nixpkgs) lib;
     };
@@ -41,7 +41,7 @@
       specialArgs = sharedArgs;
 
       # Module list.
-      # Load the system files and the Home Manager module.
+      # Load the system files and the Home Manager integration.
       modules = [
         # System modules.
         # Include the main and hardware configurations.
@@ -55,20 +55,20 @@
           # Customize how the user environment is applied.
           home-manager = {
             # Package handling.
-            # Share the system nixpkgs and install into the user profile.
+            # Share the system package set and install into the user profile.
             useGlobalPkgs = true;
             useUserPackages = true;
 
             # User arguments.
-            # Supply the set to Home Manager modules.
+            # Forward shared values to Home Manager modules.
             extraSpecialArgs = sharedArgs;
 
             # File backups.
-            # Rename conflicting files instead of aborting activation.
+            # Rename conflicting paths with a suffix.
             backupFileExtension = "backup";
 
             # User environment.
-            # Apply the home configuration to the main user.
+            # Activate the home configuration.
             users.${vars.user.name} = import ./usr/home.nix;
           };
         }
@@ -79,7 +79,7 @@
     # Offer environments for working on the repository.
     devShells = let
       # Package set.
-      # Use the x86_64 Linux packages from nixpkgs.
+      # Use x86_64 Linux builds.
       pkgs = nixpkgs.legacyPackages.x86_64-linux;
     in {
       # Default shell.

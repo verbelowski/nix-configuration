@@ -1,9 +1,9 @@
-# Search boundary.
-# Ignore EditorConfig files in parent directories.
+# Root directory.
+# Stop searching for parent configuration files.
 root = true
 
-# General formatting.
-# Set consistent defaults across files.
+# Formatting defaults.
+# Keep file styles consistent across the project.
 [*]
 charset = utf-8
 end_of_line = lf

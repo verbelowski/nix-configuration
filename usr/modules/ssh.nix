@@ -2,7 +2,7 @@
   # SSH configuration.
   # Define remote connections and authentication.
   programs.ssh = {
-    # Activation state.
+    # Program activation.
     # Enable the SSH client.
     enable = true;
 
@@ -14,7 +14,7 @@
     # Configure authentication for the remote host.
     settings."github.com" = {
       # Remote user.
-      # Use GitHub's SSH account.
+      # Connect through GitHub's SSH account.
       User = "git";
 
       # Authentication identity.

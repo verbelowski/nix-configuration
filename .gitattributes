@@ -1,3 +1,3 @@
-# Line endings.
-# Enforce LF for recognized text files.
+# File formatting.
+# Use Unix-style line endings for recognized content.
 * text=auto eol=lf

@@ -1,9 +1,9 @@
 {
   # Nix configuration.
-  # Control package management and store maintenance.
+  # Set up package management and store maintenance.
   nix = {
     # Legacy channels.
-    # Prefer flake inputs instead.
+    # Use flake inputs instead.
     channel.enable = false;
 
     # Garbage collection.
@@ -15,15 +15,15 @@
 
       # Cleanup schedule.
       # Run the task every Wednesday.
-      dates = "Wed 03:00"; # NOTE: `persistent` defaults to `true`, so missed runs are triggered on next boot.
+      dates = "Wed 03:00"; # NOTE: Missed garbage collection runs are triggered on the next boot because `persistent` defaults to `true`.
 
       # Retention policy.
       # Delete generations older than 14 days.
       options = "--delete-older-than 14d";
     };
 
-    # Nix settings.
-    # Configure command behavior and store operations.
+    # Nix runtime settings.
+    # Configure build and storage policies.
     settings = {
       # Experimental features.
       # Activate the modern CLI and flake support.
@@ -33,20 +33,12 @@
       # Abort attempts after five seconds.
       connect-timeout = 5;
 
-      # Build fallback.
-      # Allow local builds when substituters are unavailable.
+      # Local fallback.
+      # Build from source when binary substitutes fail.
       fallback = true;
 
-      # Binary caches.
-      # Use the Nix Community cache.
-      substituters = [ "https://nix-community.cachix.org" ];
-
-      # Cache verification.
-      # Trust the Nix Community signing key.
-      trusted-public-keys = [ "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs=" ];
-
       # Dirty tree warnings.
-      # Hide notices about modified source trees.
+      # Hide notices about modified Git repositories.
       warn-dirty = false;
 
       # Store optimization.

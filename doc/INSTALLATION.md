@@ -33,8 +33,8 @@ Installation of NixOS and this configuration on a fresh machine, including the s
 
 The installation requires:
 
-- **UEFI**: the installer must boot in UEFI mode because the steps below create an EFI partition.
-- **Installer**: a NixOS 26.11 [ISO image](https://nixos.org/download/) written to a USB drive.
+- **UEFI**: the installer must use this mode to create an EFI partition.
+- **Installer**: a NixOS 26.11 [ISO image](https://nixos.org/download/) written to a bootable USB drive.
 - **Network access**: an Ethernet or Wi-Fi connection.
 
 > [!NOTE]
@@ -271,11 +271,15 @@ chmod 644 ~/.ssh/*.pub ~/.ssh/allowed_signers
 
 Add both public keys to GitHub, registering `id_ed25519_auth.pub` as an authentication key and `id_ed25519_sign.pub` as a signing key.
 
-Switch the existing repository clone to SSH:
+Commit and push the regenerated hardware configuration:
 
 ```bash
-git -C ~/nix-configuration remote set-url origin git@github.com:verbelowski/nix-configuration.git
+git -C ~/nix-configuration commit --allow-empty-message -m "" sys/hardware-configuration.nix
+git -C ~/nix-configuration push
 ```
+
+> [!IMPORTANT]
+> `system.autoUpgrade` builds from GitHub, not from the local clone. Push this file before the first scheduled upgrade (Sunday at `06:00`), or the staged generation will use the UUIDs stored on GitHub, which do not match the new partitions.
 
 ## Next steps
 

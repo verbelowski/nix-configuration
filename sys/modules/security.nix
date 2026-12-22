@@ -1,6 +1,6 @@
 {
   # Security configuration.
-  # Enforce system-wide protection measures.
+  # Establish safeguards for system operations.
   security = {
     # Execution restrictions.
     # Limit sudo access to wheel group members.

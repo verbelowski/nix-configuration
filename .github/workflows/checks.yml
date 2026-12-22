@@ -32,8 +32,8 @@ jobs:
 
       - name: Run static analysis
         run: |
-          nix develop .# --command bash -euo pipefail -c '
+          nix develop .#devShells.x86_64-linux.default -c bash -euo pipefail <<'EOF'
             statix check . --ignore sys/hardware-configuration.nix
             deadnix --fail . --exclude sys/hardware-configuration.nix
             shellcheck install.sh
-          '
+          EOF

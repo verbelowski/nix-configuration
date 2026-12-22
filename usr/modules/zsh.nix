@@ -2,12 +2,12 @@
   # Zsh configuration.
   # Tailor the interactive shell.
   programs.zsh = {
-    # Activation state.
-    # Enable the Zsh shell.
+    # Program activation.
+    # Enable the Zsh command interpreter.
     enable = true;
 
     # Directory navigation.
-    # Change directories by entering their names.
+    # Move by entering folder names.
     autocd = true;
 
     # Key bindings.
@@ -19,22 +19,22 @@
     fastSyntaxHighlighting.enable = true;
 
     # Command suggestions.
-    # Display previous commands as you type.
+    # Display previous entries as you type.
     autosuggestion.enable = true;
 
     # History search.
     # Look up commands by any part of their text.
     historySubstringSearch.enable = true;
 
-    # Command history.
+    # History settings.
     # Determine which commands are stored and filtered.
     history = {
       # Duplicate entries.
       # Remove older copies of commands from history.
       ignoreAllDups = true;
 
-      # Leading space.
-      # Omit commands that start with a space.
+      # Leading whitespace.
+      # Omit commands that begin with a space.
       ignoreSpace = true;
 
       # Extended format.
