@@ -84,7 +84,7 @@ sudo nixos-rebuild switch --rollback
 ```
 
 > [!TIP]
-> If the active generation fails to boot, select an older one from the `systemd-boot` menu during startup.
+> If the active generation fails to boot, hold `Space` during startup to open the `systemd-boot` menu, then select an older one.
 
 ## Store optimization
 

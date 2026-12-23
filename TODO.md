@@ -7,7 +7,6 @@ A list of planned improvements, outstanding tasks, and completed changes for thi
 ## Boot
 
 - [ ] `[FINAL]` Replace the hardware device identifiers in `hardware-configuration.nix`.
-- [ ] `[FINAL]` Set `boot.loader.timeout` to `0` to skip the boot menu countdown.
 
 ## Compositor
 
@@ -38,10 +37,6 @@ programs.steam = {
 }
 ```
 
-## Documentation
-
-- [ ] `[FINAL]` Once `boot.loader.timeout` is set to `0`, document in `MAINTENANCE.md` that the menu is opened by holding the `Space` key.
-
 ## Completed tasks
 
 ### NixOS
@@ -57,6 +52,7 @@ programs.steam = {
 - [x] Remove `system.autoUpgrade.allowReboot` to use the default value of `false`.
 - [x] Replace `documentation.enable = false` with `documentation.nixos.enable = false` to retain manual pages for all packages.
 - [x] Replace `programs.zsh.syntaxHighlighting.enable = true` with `programs.zsh.fastSyntaxHighlighting.enable = true` for `26.11`.
+- [x] Set `boot.loader.timeout` to `0` and document in `MAINTENANCE.md` how to open the menu by holding the `Space` key.
 - [x] Set `nix.gc.dates` to `"Wed 03:00"` and `system.autoUpgrade.dates` to `"Sun 06:00"` to separate scheduled maintenance tasks.
 - [x] Set `services.resolved.settings.Resolve.Domains` to `[ "~." ]` to disable DNS search domains.
 - [x] Update `checks.yml` (Continuous Integration, CI) to use the development shell.

@@ -179,8 +179,8 @@
       efi.canTouchEfiVariables = true;
 
       # Menu timeout.
-      # Set the countdown before the default entry boots.
-      timeout = 3;
+      # Boot the default entry without a countdown.
+      timeout = 0;
     };
   };
 }
