@@ -14,8 +14,8 @@
     # Use the package selected by the NixOS module.
     portalPackage = null;
 
-    # Desktop environment.
-    # Customize the Niri compositor.
+    # Session preferences.
+    # Define how the desktop looks and behaves.
     settings = {
       # Input devices.
       # Configure the keyboard and mouse.
@@ -33,7 +33,7 @@
       };
 
       # Monitor layouts.
-      # Arrange both screens and limit VRR to games.
+      # Arrange both screens and allow VRR on demand.
       _children = [
         {
           output = {
@@ -55,6 +55,8 @@
         }
       ];
 
+      # Screen corners.
+      # Disable the overview shortcut.
       gestures.hot-corners.off = { };
     };
   };

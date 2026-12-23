@@ -30,11 +30,13 @@
     options = [ "fmask=0077" "dmask=0077" ];
   };
 
-  # Swap space.
-  # Activate the designated partition.
-  swapDevices = [{
-    device = "/dev/disk/by-uuid/f201a623-51ac-4057-9008-ca03c660836c";
-  }];
+  # Paging area.
+  # Extend memory with a dedicated disk partition.
+  swapDevices = [
+    {
+      device = "/dev/disk/by-uuid/f201a623-51ac-4057-9008-ca03c660836c";
+    }
+  ];
 
   # Host platform.
   # Set the system architecture.

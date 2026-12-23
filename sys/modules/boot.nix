@@ -92,7 +92,7 @@
       "kernel.dmesg_restrict" = 1;
 
       # Privilege control.
-      # Require elevated permissions for Berkeley Packet Filters.
+      # Require elevated permissions for the BPF system call.
       "kernel.unprivileged_bpf_disabled" = 2;
 
       # Code generation.
