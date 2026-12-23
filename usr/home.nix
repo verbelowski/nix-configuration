@@ -21,6 +21,26 @@
     # Export variables for the main user at login.
     sessionVariables = { /* ... */ };
 
+    # Mouse cursor.
+    # Personalize its on-screen look.
+    pointerCursor = {
+      # Activation state.
+      # Generate the required configuration.
+      enable = true;
+
+      # Theme source.
+      # Install the Bibata collection.
+      package = pkgs.bibata-cursors;
+
+      # Color variant.
+      # Select the white Modern style.
+      name = "Bibata-Modern-Ice";
+
+      # Pointer dimensions.
+      # Follow the Niri default.
+      size = 24;
+    };
+
     # State compatibility.
     # Match the NixOS release of the first installation.
     inherit (vars) stateVersion;
