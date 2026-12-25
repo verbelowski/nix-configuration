@@ -84,7 +84,7 @@ disk=/dev/disk/by-id/<your-disk-id>
 Use the whole-disk entry without `-partN`. The `disk` variable is reused later and must be defined again in a new shell.
 
 > [!CAUTION]
-> These operations can permanently destroy data. Verify the target disk using `readlink -f "$disk"` and `lsblk`.
+> The following operations can permanently destroy data. Verify the selected disk with `readlink -f "$disk"` and `lsblk` before proceeding.
 
 ### 4. Wipe the disk (optional)
 
