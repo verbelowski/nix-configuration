@@ -9,6 +9,7 @@ Routine commands for updating the system and maintaining the Nix store.
 - [Garbage collection](#garbage-collection)
 - [Rollback](#rollback)
 - [Store optimization](#store-optimization)
+- [Diagnostics](#diagnostics)
 
 ## Automatic updates
 
@@ -103,4 +104,22 @@ Verify the store and repair corrupted paths:
 
 ```bash
 sudo nix-store --verify --check-contents --repair
+```
+
+## Diagnostics
+
+Check failed services and warnings from the current boot:
+
+```bash
+systemctl --failed
+systemctl --user --failed
+journalctl -b -p warning
+```
+
+Inspect the graphics driver, audio devices, and name resolution:
+
+```bash
+nvidia-smi
+wpctl status
+resolvectl status
 ```
