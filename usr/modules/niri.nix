@@ -17,9 +17,8 @@
     # ...
     # ...
     settings = {
-      # ===============
-      # <=|=> ... <=|=>
-      # ===============
+      # ---------- Input ----------
+      # https://niri-wm.github.io/niri/Configuration:-Input
       input = {
         keyboard = {
           xkb.layout = "pl";
@@ -28,14 +27,15 @@
         };
 
         mouse.accel-profile = "flat";
-        focus-follows-mouse._props.max-scroll-amount = "0%";
 
         disable-power-key-handling = { };
+        workspace-auto-back-and-forth = { };
+
+        focus-follows-mouse._props.max-scroll-amount = "0%";
       };
 
-      # ===============
-      # <=|=> ... <=|=>
-      # ===============
+      # ---------- Outputs ----------
+      # https://niri-wm.github.io/niri/Configuration:-Outputs
       _children = [
         {
           output = {
@@ -57,9 +57,22 @@
         }
       ];
 
-      # ===============
-      # <=|=> ... <=|=>
-      # ===============
+      # ---------- Layout ----------
+      # https://niri-wm.github.io/niri/Configuration:-Layout
+      layout = {
+        /* ... */
+      };
+
+      # ---------- Miscellaneous ----------
+      # https://niri-wm.github.io/niri/Configuration:-Miscellaneous
+      prefer-no-csd = { };
+
+      screenshot-path = null;
+
+      hotkey-overlay.skip-at-startup = { };
+
+      # ---------- Gestures ----------
+      # https://niri-wm.github.io/niri/Configuration:-Gestures
       gestures.hot-corners.off = { };
     };
   };
