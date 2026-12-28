@@ -48,6 +48,7 @@ programs.steam = {
 - [x] Add the user to the `gamemode` group.
 - [x] Create a local backup of SSH keys in `bak/` and exclude the directory from Git.
 - [x] Disable `hardware.nvidia.nvidiaSettings` to avoid installing an unnecessary X11 configuration tool.
+- [x] Disable only `documentation.doc` and `documentation.info` to keep manual pages.
 - [x] Move static analysis tools (`statix`, `deadnix`, and `shellcheck`) into `devShells` in `flake.nix`.
 - [x] Remove `networking.networkmanager.logLevel = "OFF"` and use the default `WARN` level.
 - [x] Remove `security.sudo.wheelNeedsPassword = false` to require password authentication for `sudo`.
@@ -58,7 +59,6 @@ programs.steam = {
   - [x] Move `programs.niri` and `services.gnome.gcr-ssh-agent` from `hardware.nix` to `desktop.nix`.
   - [x] Move `programs.gamemode` from `hardware.nix` to `gaming.nix`.
   - [x] Update the `Repository structure` section in `README.md`.
-- [x] Replace `documentation.enable = false` with `documentation.nixos.enable = false` to retain manual pages for all packages.
 - [x] Replace `programs.zsh.syntaxHighlighting.enable = true` with `programs.zsh.fastSyntaxHighlighting.enable = true` for `26.11`.
 - [x] Set `boot.loader.timeout` to `0` and document in `MAINTENANCE.md` how to open the menu by holding the `Space` key.
 - [x] Set `nix.gc.dates` to `"Wed 03:00"` and `system.autoUpgrade.dates` to `"Sun 06:00"` to separate scheduled maintenance tasks.

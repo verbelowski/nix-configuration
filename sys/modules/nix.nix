@@ -61,5 +61,8 @@
 
   # ...
   # ...
-  documentation.nixos.enable = false;
+  documentation = {
+    doc.enable = false;
+    info.enable = false;
+  };
 }

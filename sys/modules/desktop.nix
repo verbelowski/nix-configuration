@@ -13,5 +13,5 @@
 
   # ...
   # ...
-  gnome.gcr-ssh-agent.enable = false; # NOTE: Niri's default SSH agent is replaced by Home Manager's `services.ssh-agent.enable`.
+  services.gnome.gcr-ssh-agent.enable = false; # NOTE: Niri's default SSH agent is replaced by Home Manager's `services.ssh-agent.enable`.
 }

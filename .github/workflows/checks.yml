@@ -32,7 +32,7 @@ jobs:
 
       - name: Run static analysis
         run: |
-          nix develop -c bash -euo pipefail '
+          nix develop -c bash -euo pipefail -c '
             statix check . --ignore sys/hardware-configuration.nix
             deadnix --fail . --exclude sys/hardware-configuration.nix
             shellcheck install.sh

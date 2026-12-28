@@ -33,8 +33,8 @@ Installation of NixOS and this configuration on a fresh machine, including the s
 
 Make sure the following are in place:
 
-- **UEFI mode**: a firmware boot mode for the installer.
-- **Secure Boot**: switched off in the firmware settings.
+- **UEFI mode**: boot the installer in this mode.
+- **Secure Boot**: disabled in the firmware settings.
 - **Installer**: a NixOS 26.11 [ISO image](https://nixos.org/download/) written to a USB drive.
 - **Network access**: an Ethernet or Wi-Fi connection.
 
