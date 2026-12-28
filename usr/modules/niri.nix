@@ -60,7 +60,18 @@
       # ---------- Layout ----------
       # https://niri-wm.github.io/niri/Configuration:-Layout
       layout = {
-        /* ... */
+        gaps = 20;
+        default-column-width.proportion = 1.0;
+        background-color = "#0d0809";
+
+        focus-ring = {
+          width = 2;
+          active-color = "#45080a";
+          inactive-color = "#00000000";
+          urgent-color = "#9f929e";
+        };
+
+        border.off = { };
       };
 
       # ---------- Miscellaneous ----------
@@ -70,6 +81,14 @@
       screenshot-path = null;
 
       hotkey-overlay.skip-at-startup = { };
+
+      # ---------- Window Rules ----------
+      # https://niri-wm.github.io/niri/Configuration:-Window-Rules
+      window-rule = {
+        geometry-corner-radius = 12;
+        clip-to-geometry = true;
+        draw-border-with-background = false;
+      };
 
       # ---------- Gestures ----------
       # https://niri-wm.github.io/niri/Configuration:-Gestures
