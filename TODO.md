@@ -1,8 +1,9 @@
 # TODO
 
-A list of planned improvements, outstanding tasks, and completed changes for this configuration.
+This list tracks the progress of the configuration:
 
-`[FINAL]` marks changes to apply once the configuration is complete.
+- Planned improvements, outstanding tasks, and completed changes are grouped by topic.
+- Changes marked with `[FINAL]` are to be applied once the configuration is complete.
 
 ## Boot
 
@@ -12,14 +13,15 @@ A list of planned improvements, outstanding tasks, and completed changes for thi
 
 - [ ] `[FINAL]` Remove `wayland.windowManager.niri.enableDefaultConfig` once the custom Niri configuration is complete.
 - [ ] `[FINAL]` Update the `Keybindings` section in `README.md` to reflect the actual shortcuts used in the configuration.
-- [ ] Recheck Niri's VRAM usage after NVIDIA driver updates and reassess the need for the documented heap-reuse workaround.
 
 ## Gaming
 
-- [ ] Configure Steam with GameMode support.
+- [ ] Configure Steam with GameMode support in `sys/modules/gaming.nix`.
 
 ```nix
 programs.steam = {
+  enable = true;
+
   package = pkgs.steam.override {
     extraPkgs = pkgs: with pkgs; [ gamemode ];
   };
@@ -50,11 +52,17 @@ programs.steam = {
 - [x] Remove `networking.networkmanager.logLevel = "OFF"` and use the default `WARN` level.
 - [x] Remove `security.sudo.wheelNeedsPassword = false` to require password authentication for `sudo`.
 - [x] Remove `system.autoUpgrade.allowReboot` to use the default value of `false`.
+- [x] Reorganize the system modules by topic.
+  - [x] Add `audio.nix` with PipeWire and `security.rtkit.enable`.
+  - [x] Add `bluetooth.nix` with `hardware.bluetooth`.
+  - [x] Move `programs.niri` and `services.gnome.gcr-ssh-agent` from `hardware.nix` to `desktop.nix`.
+  - [x] Move `programs.gamemode` from `hardware.nix` to `gaming.nix`.
+  - [x] Update the `Repository structure` section in `README.md`.
 - [x] Replace `documentation.enable = false` with `documentation.nixos.enable = false` to retain manual pages for all packages.
 - [x] Replace `programs.zsh.syntaxHighlighting.enable = true` with `programs.zsh.fastSyntaxHighlighting.enable = true` for `26.11`.
 - [x] Set `boot.loader.timeout` to `0` and document in `MAINTENANCE.md` how to open the menu by holding the `Space` key.
 - [x] Set `nix.gc.dates` to `"Wed 03:00"` and `system.autoUpgrade.dates` to `"Sun 06:00"` to separate scheduled maintenance tasks.
-- [x] Set `services.resolved.settings.Resolve.Domains` to `[ "~." ]` to disable DNS search domains.
+- [x] Set `services.resolved.settings.Resolve.Domains` to `[ "~." ]` to send every DNS lookup to the global servers.
 - [x] Update `checks.yml` (Continuous Integration, CI) to use the development shell.
 
 ### Niri

@@ -15,7 +15,7 @@ Follow @doc/CONTRIBUTING.md for every comment you add or change in Nix files and
 
 - **Static analysis**: run the commands from the static analysis step in `.github/workflows/checks.yml`, with the same exclusions.
 - **New files**: stage them with `git add` before checking, as flakes ignore untracked files.
-- **Options**: check names and defaults in the `nixpkgs` release manual, not from memory, and flag anything unverified.
+- **Options**: check names and defaults in the sources listed in `doc/CONTRIBUTING.md`, not from memory, and flag anything unverified.
 
 ## Restrictions
 

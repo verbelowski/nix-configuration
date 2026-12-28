@@ -6,16 +6,16 @@ Installation of NixOS and this configuration on a fresh machine, including the s
 > **Automated installation.** `install.sh` runs every step in [Installing NixOS](#installing-nixos) except the optional wipe. It asks you to choose the target disk.
 >
 > ```bash
-> # Script download.
-> # Retrieve the file from the repository.
+> # ...
+> # ...
 > curl -fLO https://raw.githubusercontent.com/verbelowski/nix-configuration/refs/heads/main/install.sh
 >
-> # Execution permissions.
-> # Allow the script to run.
+> # ...
+> # ...
 > chmod +x install.sh
 >
-> # Script execution.
-> # Begin the installation process.
+> # ...
+> # ...
 > sudo ./install.sh
 > ```
 >
@@ -31,14 +31,15 @@ Installation of NixOS and this configuration on a fresh machine, including the s
 
 ## Before you start
 
-The installation requires:
+Make sure the following are in place:
 
-- **UEFI**: the installer must use this mode to create an EFI partition.
-- **Installer**: a NixOS 26.11 [ISO image](https://nixos.org/download/) written to a bootable USB drive.
+- **UEFI mode**: a firmware boot mode for the installer.
+- **Secure Boot**: switched off in the firmware settings.
+- **Installer**: a NixOS 26.11 [ISO image](https://nixos.org/download/) written to a USB drive.
 - **Network access**: an Ethernet or Wi-Fi connection.
 
 > [!NOTE]
-> **Virtual machines.** The installation also works in a VM. `install.sh` falls back to `/dev/disk/by-path/` if needed.
+> **Virtual machines.** The installation also works in a virtual machine. `install.sh` falls back to `/dev/disk/by-path/` if needed.
 
 Firmware shortcuts for the Lenovo IdeaCentre Gaming 5 desktop (other hardware may differ):
 
@@ -73,7 +74,7 @@ ping -c 3 nixos.org
 
 ### 3. Select the target disk
 
-Device names such as `/dev/sda` can change between boots, especially with USB drives attached. Use a stable disk ID instead:
+Device names such as `/dev/sda` can change between boots, especially with USB drives attached. Use a stable disk identifier instead:
 
 ```bash
 lsblk -o NAME,SIZE,MODEL,SERIAL,MOUNTPOINTS
@@ -84,7 +85,7 @@ disk=/dev/disk/by-id/<your-disk-id>
 Use the whole-disk entry without `-partN`. The `disk` variable is reused later and must be defined again in a new shell.
 
 > [!CAUTION]
-> These operations can permanently destroy data. Verify the target disk using `readlink -f "$disk"` and `lsblk`.
+> The following operations can permanently destroy data. Verify the selected disk with `readlink -f "$disk"` and `lsblk` before proceeding.
 
 ### 4. Wipe the disk (optional)
 
@@ -170,30 +171,30 @@ vim /mnt/etc/nixos/configuration.nix
 This configuration is only a bootstrap. The repository replaces it during [deployment](#deploying-the-configuration). Keep the generated `imports` and `system.stateVersion` entries unchanged. Replace everything else inside the outer braces with the following:
 
 ```nix
-# Boot settings.
-# Use systemd-boot with UEFI support.
+# ...
+# ...
 boot.loader = {
   systemd-boot.enable = true;
   efi.canTouchEfiVariables = true;
 };
 
-# Kernel selection.
-# Choose the Zen Linux package set.
+# ...
+# ...
 boot.kernelPackages = pkgs.linuxPackages_zen;
 
-# Network service.
-# Enable NetworkManager for wired or wireless access.
+# ...
+# ...
 networking.networkmanager.enable = true;
 
-# User identity.
-# Create a regular account with administrative privileges.
+# ...
+# ...
 users.users.vertennn = {
   isNormalUser = true;
   extraGroups = [ "wheel" ];
 };
 
-# System packages.
-# Make Git available to every user.
+# ...
+# ...
 environment.systemPackages = with pkgs; [ git ];
 ```
 
@@ -229,6 +230,8 @@ git clone https://github.com/verbelowski/nix-configuration.git ~/nix-configurati
 > sudo nixos-generate-config --show-hardware-config > ~/nix-configuration/sys/hardware-configuration.nix
 > git -C ~/nix-configuration diff sys/hardware-configuration.nix
 > ```
+>
+> The new file has no comments, so the diff also shows their removal. Add them back before committing.
 
 Build and apply the configuration:
 
@@ -236,7 +239,7 @@ Build and apply the configuration:
 sudo nixos-rebuild switch --flake ~/nix-configuration#nixos
 ```
 
-Remove the legacy root channels if you no longer use channel-based commands:
+The configuration uses flakes and disables channels, so remove the root channel files left by the installation:
 
 ```bash
 sudo rm -rf /root/.nix-defexpr/channels

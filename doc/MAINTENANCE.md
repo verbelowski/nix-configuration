@@ -39,6 +39,8 @@ Apply the configuration with the refreshed inputs:
 sudo nixos-rebuild switch --flake ~/nix-configuration#nixos
 ```
 
+Commit and push `flake.lock` afterwards. Otherwise, the next scheduled upgrade builds with the old inputs.
+
 ## Garbage collection
 
 > [!CAUTION]

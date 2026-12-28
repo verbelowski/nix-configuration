@@ -1,9 +1,9 @@
-# Root directory.
-# Stop searching for parent configuration files.
+# ...
+# ...
 root = true
 
-# Formatting defaults.
-# Keep file styles consistent across the project.
+# ...
+# ...
 [*]
 charset = utf-8
 end_of_line = lf
