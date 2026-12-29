@@ -76,10 +76,14 @@
       # https://niri-wm.github.io/niri/Configuration:-Layout
       layout = {
         gaps = 20;
-        background-color = "#0d0809";
+        background-color = "#09090a";
 
         focus-ring = {
-          active-gradient._props = { from = "#e3263a"; to = "#950000"; angle = 135; }; # active-color = "#b3141f";
+          active-gradient._props = {
+            from = "#e3263acc";
+            to = "#95000080";
+            angle = 135;
+          };
           inactive-color = "#00000000";
           urgent-color = "#00000000";
         };
@@ -89,43 +93,40 @@
           color = "#000000a0";
         };
 
-/*
-        tab-indicator = {
-          hide-when-single-tab = { };
-          place-within-column = { };
-          gap = 8;
-          gaps-between-tabs = 4;
-          corner-radius = 2;
-          inactive-color = "#263733";
-          urgent-color = "#263733";
-        };
+        tab-indicator.off = { };
 
-        insert-hint.color = "#95000060";
- */
-        /* ... */
+        insert-hint.gradient._props = {
+          from = "#e3263a80";
+          to = "#95000040";
+          angle = 135;
+        };
       };
 
       # ---------- Miscellaneous ----------
       # https://niri-wm.github.io/niri/Configuration:-Miscellaneous
       prefer-no-csd = { };
-
       screenshot-path = null;
-
+      clipboard.disable-primary = { };
       hotkey-overlay.skip-at-startup = { };
-
       blur.saturation = 1.2;
-/*
-      overview.backdrop-color = "#07080a";
+      overview.backdrop-color = "#161618";
 
-      recent-windows.highlight = {
-        active-color = "#950000";
-        urgent-color = "#decce1";
-        corner-radius = 12;
-      };
- */
       # ---------- Gestures ----------
       # https://niri-wm.github.io/niri/Configuration:-Gestures
       gestures.hot-corners.off = { };
+
+      # ---------- Recent Windows ----------
+      # https://niri-wm.github.io/niri/Configuration:-Recent-Windows
+      recent-windows = {
+        highlight = {
+          active-color = "#950000cc";
+          urgent-color = "#950000cc";
+          padding = 20;
+          corner-radius = 12;
+        };
+
+        previews.max-height = 360;
+      };
     };
   };
 }
