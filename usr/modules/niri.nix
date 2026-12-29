@@ -61,6 +61,20 @@
       # https://niri-wm.github.io/niri/Configuration:-Layout
       layout = {
         gaps = 20;
+        center-focused-column = "on-overflow";
+        background-color = "#0d0809";
+
+        focus-ring = {
+          width = 2;
+          active-gradient._props = { from = "#950000"; to = "#45080a"; angle = 135; };
+          inactive-color = "#00000000";
+          urgent-color = "#decce1";
+        };
+
+        shadow = {
+          on = { };
+          color = "#000000a0";
+        };
 
         /* ... */
       };
