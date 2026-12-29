@@ -1,9 +1,9 @@
-# ...
-# ...
+# Topmost file.
+# Editors quit looking through parent folders here.
 root = true
 
-# ...
-# ...
+# Shared defaults.
+# Applies to every file.
 [*]
 charset = utf-8
 end_of_line = lf

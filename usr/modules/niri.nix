@@ -1,21 +1,21 @@
 {
-  # ...
-  # ...
+  # Window manager.
+  # Adds my personal layer over that compositor.
   wayland.windowManager.niri = {
-    # ...
-    # ...
+    # Generated file.
+    # Builds config.kdl from these attributes.
     enable = true;
 
-    # ...
-    # ...
+    # Stock fallback.
+    # Borrows upstream shortcuts until my bindings exist.
     enableDefaultConfig = true;
 
-    # ...
-    # ...
+    # Portals elsewhere.
+    # Skips another copy, as NixOS already ships one.
     portalPackage = null;
 
-    # ...
-    # ...
+    # Personal tweaks.
+    # Each banner links the wiki page I followed.
     settings = {
       # ---------- Input ----------
       # https://niri-wm.github.io/niri/Configuration:-Input
@@ -61,18 +61,22 @@
       # https://niri-wm.github.io/niri/Configuration:-Layout
       layout = {
         gaps = 20;
-        default-column-width.proportion = 1.0;
-        background-color = "#0d0809";
 
-        focus-ring = {
-          width = 2;
-          active-color = "#45080a";
-          inactive-color = "#00000000";
-          urgent-color = "#9f929e";
-        };
-
-        border.off = { };
+        /* ... */
       };
+
+      # ---------- Window Rules ----------
+      # https://niri-wm.github.io/niri/Configuration:-Window-Rules
+      window-rule = {
+        geometry-corner-radius = 12;
+        clip-to-geometry = true;
+        draw-border-with-background = false;
+        background-effect._props = { blur = true; xray = false; };
+      };
+
+      # ---------- Gestures ----------
+      # https://niri-wm.github.io/niri/Configuration:-Gestures
+      gestures.hot-corners.off = { };
 
       # ---------- Miscellaneous ----------
       # https://niri-wm.github.io/niri/Configuration:-Miscellaneous
@@ -81,18 +85,6 @@
       screenshot-path = null;
 
       hotkey-overlay.skip-at-startup = { };
-
-      # ---------- Window Rules ----------
-      # https://niri-wm.github.io/niri/Configuration:-Window-Rules
-      window-rule = {
-        geometry-corner-radius = 12;
-        clip-to-geometry = true;
-        draw-border-with-background = false;
-      };
-
-      # ---------- Gestures ----------
-      # https://niri-wm.github.io/niri/Configuration:-Gestures
-      gestures.hot-corners.off = { };
     };
   };
 }

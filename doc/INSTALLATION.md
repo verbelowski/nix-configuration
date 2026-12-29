@@ -6,16 +6,16 @@ Installation of NixOS and this configuration on a fresh machine, including the s
 > **Automated installation.** `install.sh` runs every step in [Installing NixOS](#installing-nixos) except the optional wipe. It asks you to choose the target disk.
 >
 > ```bash
-> # ...
-> # ...
+> # Single download.
+> # Fetches one file, since my repo is not on the ISO.
 > curl -fLO https://raw.githubusercontent.com/verbelowski/nix-configuration/refs/heads/main/install.sh
 >
-> # ...
-> # ...
+> # Execute permission.
+> # Lets the downloaded script run.
 > chmod +x install.sh
 >
-> # ...
-> # ...
+> # Root privileges.
+> # Grants access needed for partitioning disks.
 > sudo ./install.sh
 > ```
 >
@@ -171,30 +171,30 @@ vim /mnt/etc/nixos/configuration.nix
 This configuration is only a bootstrap. The repository replaces it during [deployment](#deploying-the-configuration). Keep the generated `imports` and `system.stateVersion` entries unchanged. Replace everything else inside the outer braces with the following:
 
 ```nix
-# ...
-# ...
+# UEFI loader.
+# Helps my new install start by itself.
 boot.loader = {
   systemd-boot.enable = true;
   efi.canTouchEfiVariables = true;
 };
 
-# ...
-# ...
+# Responsive kernel.
+# Matches what runs after deployment.
 boot.kernelPackages = pkgs.linuxPackages_zen;
 
-# ...
-# ...
+# Network right away.
+# Later cloning over Wi-Fi depends on this.
 networking.networkmanager.enable = true;
 
-# ...
-# ...
+# Everyday account.
+# Grants sudo without direct root logins.
 users.users.vertennn = {
   isNormalUser = true;
   extraGroups = [ "wheel" ];
 };
 
-# ...
-# ...
+# Cloning prerequisite.
+# Installs Git, since deployment requires it.
 environment.systemPackages = with pkgs; [ git ];
 ```
 

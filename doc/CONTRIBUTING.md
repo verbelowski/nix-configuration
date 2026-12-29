@@ -54,7 +54,7 @@ Do not copy option descriptions into comments.
 >
 > ```nix
 > # Seed permissions.
-> # Block other accounts from reading this random file.
+> # Blocks other accounts from reading this random file.
 > fileSystems."/boot".options = [ "umask=0077" ];
 > ```
 
