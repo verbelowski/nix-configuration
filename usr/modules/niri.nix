@@ -67,16 +67,22 @@
 
       # ---------- Window Rules ----------
       # https://niri-wm.github.io/niri/Configuration:-Window-Rules
-      window-rule = {
-        geometry-corner-radius = 12;
-        clip-to-geometry = true;
-        draw-border-with-background = false;
-        background-effect._props = { blur = true; xray = false; };
-      };
-
-      # ---------- Gestures ----------
-      # https://niri-wm.github.io/niri/Configuration:-Gestures
-      gestures.hot-corners.off = { };
+      _children = [
+        {
+          window-rule = {
+            geometry-corner-radius = 12;
+            clip-to-geometry = true;
+            draw-border-with-background = false;
+            background-effect.blur = true;
+          };
+        }
+        {
+          window-rule = {
+            match._props.is-floating = true;
+            background-effect.xray = false;
+          };
+        }
+      ];
 
       # ---------- Miscellaneous ----------
       # https://niri-wm.github.io/niri/Configuration:-Miscellaneous
@@ -85,6 +91,10 @@
       screenshot-path = null;
 
       hotkey-overlay.skip-at-startup = { };
+
+      # ---------- Gestures ----------
+      # https://niri-wm.github.io/niri/Configuration:-Gestures
+      gestures.hot-corners.off = { };
     };
   };
 }
