@@ -34,9 +34,9 @@
         focus-follows-mouse._props.max-scroll-amount = "0%";
       };
 
-      # ---------- Outputs ----------
-      # https://niri-wm.github.io/niri/Configuration:-Outputs
       _children = [
+        # ---------- Outputs ----------
+        # https://niri-wm.github.io/niri/Configuration:-Outputs
         {
           output = {
             _args = [ "DP-1" ];
@@ -53,6 +53,23 @@
             transform = "90";
             position._props = { x = 0; y = -420; };
             layout.default-column-width.proportion = 1.0;
+          };
+        }
+
+        # ---------- Window Rules ----------
+        # https://niri-wm.github.io/niri/Configuration:-Window-Rules
+        {
+          window-rule = {
+            geometry-corner-radius = 12;
+            clip-to-geometry = true;
+            draw-border-with-background = false;
+            background-effect.blur = true;
+          };
+        }
+        {
+          window-rule = {
+            match._props.is-floating = true;
+            background-effect.xray = false;
           };
         }
       ];
@@ -79,25 +96,6 @@
         /* ... */
       };
 
-      # ---------- Window Rules ----------
-      # https://niri-wm.github.io/niri/Configuration:-Window-Rules
-      _children = [
-        {
-          window-rule = {
-            geometry-corner-radius = 12;
-            clip-to-geometry = true;
-            draw-border-with-background = false;
-            background-effect.blur = true;
-          };
-        }
-        {
-          window-rule = {
-            match._props.is-floating = true;
-            background-effect.xray = false;
-          };
-        }
-      ];
-
       # ---------- Miscellaneous ----------
       # https://niri-wm.github.io/niri/Configuration:-Miscellaneous
       prefer-no-csd = { };
@@ -105,6 +103,8 @@
       screenshot-path = null;
 
       hotkey-overlay.skip-at-startup = { };
+
+      blur.saturation = 1.2;
 
       # ---------- Gestures ----------
       # https://niri-wm.github.io/niri/Configuration:-Gestures
