@@ -34,9 +34,10 @@
         focus-follows-mouse._props.max-scroll-amount = "0%";
       };
 
+      # ---------- Outputs & Window Rules ----------
+      # https://niri-wm.github.io/niri/Configuration:-Outputs
+      # https://niri-wm.github.io/niri/Configuration:-Window-Rules
       _children = [
-        # ---------- Outputs ----------
-        # https://niri-wm.github.io/niri/Configuration:-Outputs
         {
           output = {
             _args = [ "DP-1" ];
@@ -55,9 +56,6 @@
             layout.default-column-width.proportion = 1.0;
           };
         }
-
-        # ---------- Window Rules ----------
-        # https://niri-wm.github.io/niri/Configuration:-Window-Rules
         {
           window-rule = {
             geometry-corner-radius = 12;
@@ -78,14 +76,12 @@
       # https://niri-wm.github.io/niri/Configuration:-Layout
       layout = {
         gaps = 20;
-        center-focused-column = "on-overflow";
         background-color = "#0d0809";
 
         focus-ring = {
-          width = 2;
-          active-gradient._props = { from = "#950000"; to = "#45080a"; angle = 135; };
+          active-gradient._props = { from = "#e3263a"; to = "#950000"; angle = 135; }; # active-color = "#b3141f";
           inactive-color = "#00000000";
-          urgent-color = "#decce1";
+          urgent-color = "#00000000";
         };
 
         shadow = {
@@ -93,6 +89,19 @@
           color = "#000000a0";
         };
 
+/*
+        tab-indicator = {
+          hide-when-single-tab = { };
+          place-within-column = { };
+          gap = 8;
+          gaps-between-tabs = 4;
+          corner-radius = 2;
+          inactive-color = "#263733";
+          urgent-color = "#263733";
+        };
+
+        insert-hint.color = "#95000060";
+ */
         /* ... */
       };
 
@@ -105,7 +114,15 @@
       hotkey-overlay.skip-at-startup = { };
 
       blur.saturation = 1.2;
+/*
+      overview.backdrop-color = "#07080a";
 
+      recent-windows.highlight = {
+        active-color = "#950000";
+        urgent-color = "#decce1";
+        corner-radius = 12;
+      };
+ */
       # ---------- Gestures ----------
       # https://niri-wm.github.io/niri/Configuration:-Gestures
       gestures.hot-corners.off = { };
