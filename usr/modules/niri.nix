@@ -72,6 +72,10 @@
         }
       ];
 
+      # ---------- Key Bindings ----------
+      # https://niri-wm.github.io/niri/Configuration:-Key-Bindings
+      binds."Mod+T".spawn = "kitty";
+
       # ---------- Layout ----------
       # https://niri-wm.github.io/niri/Configuration:-Layout
       layout = {
@@ -80,8 +84,8 @@
 
         focus-ring = {
           active-gradient._props = {
-            from = "#e3263acc";
-            to = "#95000080";
+            from = "#d11f30";
+            to = "#a5101a";
             angle = 135;
           };
           inactive-color = "#00000000";
@@ -125,7 +129,7 @@
           corner-radius = 12;
         };
 
-        previews.max-height = 360;
+        previews.max-height = 420;
       };
     };
   };
