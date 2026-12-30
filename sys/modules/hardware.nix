@@ -69,5 +69,9 @@
         settings.main.capslock = "macro2(0, 0, capslock)";
       };
     };
+
+    # Battery status.
+    # Lets Noctalia display levels from wireless devices.
+    upower.enable = true;
   };
 }

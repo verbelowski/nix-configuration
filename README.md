@@ -238,14 +238,26 @@ Distributed under the terms of the MIT License. See [LICENSE](LICENSE).
 
 ## References
 
-- Nix: [File Reference](https://nix.dev/reference/nix-manual)
-- NixOS: [Options Search](https://search.nixos.org/options?channel=26.11) | [Manual](https://nixos.org/manual/nixos/stable/)
-- Home Manager: [NixOS Settings](https://home-manager.dev/manual/26.11/nixos-options.xhtml)
-- Niri: [Compositor Wiki](https://niri-wm.github.io/niri/)
-- Noctalia: [Shell Documentation](https://docs.noctalia.dev/)
-- Zsh: [Shell Options](https://zsh.sourceforge.io/Doc/Release/Options.html)
-- Git: [Configuration Variables](https://git-scm.com/docs/git-config)
-- Neovim: [User Preferences](https://neovim.io/doc/user/options/)
+### System
+
+- Nix: [nix.dev](https://nix.dev/reference/nix-manual)
+- NixOS: [search.nixos.org](https://search.nixos.org/options?channel=26.11) | [nixos.org](https://nixos.org/manual/nixos/stable/)
+- Home Manager: [home-manager.dev](https://home-manager.dev/manual/26.11/nixos-options.xhtml)
+
+### Desktop
+
+- Niri: [niri-wm.github.io](https://niri-wm.github.io/niri/)
+- Noctalia: [docs.noctalia.dev](https://docs.noctalia.dev/)
+
+### Terminal
+
+- Kitty: [sw.kovidgoyal.net](https://sw.kovidgoyal.net/kitty/conf/)
+- Zsh: [zsh.sourceforge.io](https://zsh.sourceforge.io/Doc/Release/Options.html)
+
+### Development
+
+- Git: [git-scm.com](https://git-scm.com/docs/git-config)
+- Neovim: [neovim.io](https://neovim.io/doc/user/options/)
 
 <!-- Stargazer count. -->
 <!-- Links to whoever bookmarked this project. -->

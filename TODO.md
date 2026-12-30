@@ -1,9 +1,8 @@
 # TODO
 
-This list tracks the progress of the configuration:
+Pending and completed changes are listed below.
 
-- Planned improvements, outstanding tasks, and completed changes are grouped by topic.
-- Changes marked with `[FINAL]` are to be applied once the configuration is complete.
+Tasks labeled with `[FINAL]` are intended to be completed at the end.
 
 ## Boot
 
@@ -43,6 +42,7 @@ programs.steam = {
 
 ### NixOS
 
+- [x] Add `kitty.nix` for the Kitty terminal configuration and update the `Project Structure` and `References` sections in `README.md`.
 - [x] Add a `CLAUDE.md` file with project-specific instructions for Claude Code.
 - [x] Add an Automatic updates section to `MAINTENANCE.md` and update the table of contents.
 - [x] Add the user to the `gamemode` group.
@@ -56,8 +56,8 @@ programs.steam = {
 - [x] Reorganize the system modules by topic.
   - [x] Add `audio.nix` with PipeWire and `security.rtkit.enable`.
   - [x] Add `bluetooth.nix` with `hardware.bluetooth`.
-  - [x] Move `programs.niri` and `services.gnome.gcr-ssh-agent` from `hardware.nix` to `desktop.nix`.
   - [x] Move `programs.gamemode` from `hardware.nix` to `gaming.nix`.
+  - [x] Move `programs.niri` and `services.gnome.gcr-ssh-agent` from `hardware.nix` to `desktop.nix`.
   - [x] Update the `Repository structure` section in `README.md`.
 - [x] Replace `programs.zsh.syntaxHighlighting.enable = true` with `programs.zsh.fastSyntaxHighlighting.enable = true` for `26.11`.
 - [x] Set `boot.loader.timeout` to `0` and document in `MAINTENANCE.md` how to open the menu by holding the `Space` key.
