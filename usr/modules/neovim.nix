@@ -81,112 +81,43 @@
       -- Displays substitutions in a separate pane as I type.
       vim.opt.inccommand = "split"
 
+      -- System paste.
+      -- Lets yanks reach other applications directly.
+      vim.opt.clipboard = "unnamedplus"
+
       -- Copy feedback.
       -- Briefly lights up whatever I just yanked.
       vim.api.nvim_create_autocmd("TextYankPost", {
         callback = function()
           vim.hl.on_yank()
-        end
+        end,
       })
 
-      -- Console fallback.
-      -- Skips virtual terminals, which lack rich shades.
-      if vim.env.TERM -= "linux" then
-        -- Wallpaper palette.
-        -- Names tones picked from my desktop picture.
-        local colors = {
-          surface = "#0f1111",
-          wine = "#330104",
-          deep = "#780103",
-          dark = "#980107",
-          red = "#ef1026",
-          text = "#cdb6c5",
-          bright = "#e9dae5",
-          muted = "#968f9a",
-          dim = "#507f71",
-          faint = "#2e524c",
-          leaf = "#4c8275",
-          leafDark = "#182a29",
-          teal = "#77a697",
-          sand = "#a47844",
-          olive = "#c69d71",
-          rose = "#cdafc1",
-          slate = "#9dc5b9",
-          changeLine = "#2a1e11",
-          changeText = "#46321c"
-        }
+      -- Syntax trees.
+      -- Parses files deeply, revealing nested languages.
+      vim.api.nvim_create_autocmd("FileType", {
+        pattern = "nix",
 
-        -- Highlight rules.
-        -- Assigns styles to each screen element.
-        local groups = {
-          Normal = { fg = colors.text, bg = "NONE" },
-          NormalNC = { fg = colors.text, bg = "NONE" },
-          NormalFloat = { fg = colors.text, bg = colors.surface },
-          FloatBorder = { fg = colors.dark, bg = colors.surface },
-          SignColumn = { bg = "NONE" },
-          LineNr = { fg = colors.faint },
-          CursorLine = { bg = colors.surface },
-          CursorLineNr = { fg = colors.red, bold = true },
-          Visual = { bg = colors.wine },
-          Search = { fg = colors.bright, bg = colors.wine },
-          CurSearch = { fg = colors.bright, bg = colors.deep, bold = true },
-          IncSearch = { fg = colors.bright, bg = colors.deep },
-          MatchParen = { fg = colors.bright, bg = colors.wine, bold = true },
-          StatusLine = { fg = colors.text, bg = colors.wine },
-          StatusLineNC = { fg = colors.dim, bg = colors.surface },
-          WinSeparator = { fg = colors.leafDark },
-          TabLine = { fg = colors.muted, bg = colors.surface },
-          TabLineSel = { fg = colors.bright, bg = colors.deep },
-          TabLineFill = { bg = "NONE" },
-          Pmenu = { fg = colors.text, bg = colors.surface },
-          PmenuSel = { fg = colors.bright, bg = colors.deep },
-          PmenuThumb = { bg = colors.dark },
-          Folded = { fg = colors.muted, bg = colors.surface },
-          NonText = { fg = colors.faint },
-          Comment = { fg = colors.dim, italic = true },
-          Constant = { fg = colors.sand },
-          String = { fg = colors.teal },
-          Identifier = { fg = colors.rose },
-          ["@variable"] = { fg = colors.text },
-          Function = { fg = colors.slate },
-          Statement = { fg = colors.red, bold = true },
-          Operator = { fg = colors.muted },
-          Delimiter = { fg = colors.muted },
-          PreProc = { fg = colors.rose },
-          Type = { fg = colors.olive },
-          Special = { fg = colors.rose },
-          Title = { fg = colors.red, bold = true },
-          Directory = { fg = colors.red },
-          Question = { fg = colors.rose },
-          MoreMsg = { fg = colors.rose },
-          ModeMsg = { fg = colors.muted },
-          ErrorMsg = { fg = colors.red, bold = true },
-          WarningMsg = { fg = colors.sand },
-          DiagnosticError = { fg = colors.red },
-          DiagnosticWarn = { fg = colors.sand },
-          DiagnosticInfo = { fg = colors.muted },
-          DiagnosticHint = { fg = colors.teal },
-          DiagnosticOk = { fg = colors.leaf },
-          Added = { fg = colors.leaf },
-          Changed = { fg = colors.sand },
-          Removed = { fg = colors.red },
-          DiffAdd = { bg = colors.leafDark },
-          DiffChange = { bg = colors.changeLine },
-          DiffDelete = { fg = colors.red, bg = colors.wine },
-          DiffText = { bg = colors.changeText }
-        }
-
-        -- Actual painting.
-        -- Hands each pair over to Neovim.
-        for name, value in pairs(groups) do
-          vim.api.nvim_set_hl(0, name, value)
-        end
-      end
+        callback = function()
+          vim.treesitter.start()
+        end,
+      })
     '';
+
+    # Wayland bridge.
+    # Gives Neovim tools for reaching the desktop clipboard.
+    extraPackages = with pkgs; [ wl-clipboard ];
 
     # Small helpers.
     # Adds comforts that Neovim lacks by default.
     plugins = with pkgs.vimPlugins; [
+      # Embedded code.
+      # Paints Lua snippets found within Nix strings.
+      (nvim-treesitter.withPlugins (parsers: [
+        parsers.nix
+        parsers.lua
+      ]))
+
       # Paired brackets.
       # Types each closing half for me.
       {
@@ -198,7 +129,49 @@
       # Reveals each hex code as its real shade.
       {
         plugin = nvim-colorizer-lua;
-        config = ''require("colorizer").setup()'';
+        config = ''
+          require("colorizer").setup({
+            -- Personal choices.
+            -- Overrides stock values I disagree with.
+            options = {
+              -- Detection rules.
+              -- Chooses which notations get recognized.
+              parsers = {
+                -- Plain words.
+                -- Stops ordinary text like Red from lighting up.
+                names = {
+                  enable = false,
+                },
+
+                -- Alpha channel.
+                -- Reads eight digit codes, including transparency.
+                hex = {
+                  rrggbbaa = true,
+                },
+
+                -- CSS functions.
+                -- Handles notations common in web styling.
+                rgb = { enable = true },
+                hsl = { enable = true },
+                oklch = { enable = true },
+              },
+
+              -- Preview style.
+              -- Controls how matches look on screen.
+              display = {
+                -- Separate marker.
+                -- Leaves code untouched and draws a square beside it.
+                mode = "virtualtext",
+
+                -- Leading square.
+                -- Puts it ahead of each value.
+                virtualtext = {
+                  position = "before",
+                },
+              },
+            },
+          })
+        '';
       }
     ];
   };
