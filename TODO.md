@@ -42,7 +42,6 @@ programs.steam = {
 
 ### NixOS
 
-- [x] Add `kitty.nix` for the Kitty terminal configuration and update the `Project Structure` and `References` sections in `README.md`.
 - [x] Add a `CLAUDE.md` file with project-specific instructions for Claude Code.
 - [x] Add an Automatic updates section to `MAINTENANCE.md` and update the table of contents.
 - [x] Add the user to the `gamemode` group.

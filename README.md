@@ -151,6 +151,9 @@ This configuration targets a Lenovo IdeaCentre Gaming 5 desktop:
 │   │   ├── git.nix
 │   │   │   # Version control.
 │   │   │   # Sets how I track my changes.
+│   │   ├── kitty.nix
+│   │   │   # Terminal emulator.
+│   │   │   # Hosts my command line sessions.
 │   │   ├── neovim.nix
 │   │   │   # Vim replacement.
 │   │   │   # Makes quick work comfortable.
@@ -238,24 +241,13 @@ Distributed under the terms of the MIT License. See [LICENSE](LICENSE).
 
 ## References
 
-### System
-
-- Nix: [nix.dev](https://nix.dev/reference/nix-manual)
-- NixOS: [search.nixos.org](https://search.nixos.org/options?channel=26.11) | [nixos.org](https://nixos.org/manual/nixos/stable/)
+- NixOS: [nixos.org](https://nixos.org/manual/nixos/stable/) | [search.nixos.org](https://search.nixos.org/options?channel=26.11)
+- Nix Package Manager: [nix.dev](https://nix.dev/reference/nix-manual)
 - Home Manager: [home-manager.dev](https://home-manager.dev/manual/26.11/nixos-options.xhtml)
-
-### Desktop
-
 - Niri: [niri-wm.github.io](https://niri-wm.github.io/niri/)
 - Noctalia: [docs.noctalia.dev](https://docs.noctalia.dev/)
-
-### Terminal
-
 - Kitty: [sw.kovidgoyal.net](https://sw.kovidgoyal.net/kitty/conf/)
 - Zsh: [zsh.sourceforge.io](https://zsh.sourceforge.io/Doc/Release/Options.html)
-
-### Development
-
 - Git: [git-scm.com](https://git-scm.com/docs/git-config)
 - Neovim: [neovim.io](https://neovim.io/doc/user/options/)
 
