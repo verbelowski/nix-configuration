@@ -33,7 +33,7 @@ programs.steam = {
 {
   window-rule = {
     match._props.app-id = "^steam_app_";
-    variable-refresh-rate = true;
+    variable-refresh-rate = "fullscreen-only";
   };
 }
 ```

@@ -80,26 +80,22 @@
       # https://niri-wm.github.io/niri/Configuration:-Layout
       layout = {
         gaps = 20;
-        background-color = "#09090a";
+        background-color = "#0a0c0d";
 
         focus-ring = {
-          active-gradient._props = {
-            from = "#d00f24";
-            to = "#9e0000";
-            angle = 135;
-          };
+          active-color = "#a2000b";
           inactive-color = "#00000000";
           urgent-color = "#00000000";
         };
 
         shadow = {
           on = { };
-          color = "#000000a0";
+          color = "#0a0808a0";
         };
 
         insert-hint.gradient._props = {
-          from = "#d00f2480";
-          to = "#8b000040";
+          from = "#c1001980";
+          to = "#57000040";
           angle = 135;
         };
       };
@@ -111,7 +107,7 @@
       clipboard.disable-primary = { };
       hotkey-overlay.skip-at-startup = { };
       blur.saturation = 1.2;
-      overview.backdrop-color = "#131215";
+      overview.backdrop-color = "#161a1b";
 
       # ---------- Gestures ----------
       # https://niri-wm.github.io/niri/Configuration:-Gestures
@@ -121,8 +117,8 @@
       # https://niri-wm.github.io/niri/Configuration:-Recent-Windows
       recent-windows = {
         highlight = {
-          active-color = "#8b0000cc";
-          urgent-color = "#8b0000cc";
+          active-color = "#720000cc";
+          urgent-color = "#720000cc";
           padding = 20;
           corner-radius = 12;
         };
