@@ -104,10 +104,6 @@
       })
     '';
 
-    # Wayland bridge.
-    # Gives Neovim tools for reaching the desktop clipboard.
-    extraPackages = with pkgs; [ wl-clipboard ];
-
     # Small helpers.
     # Adds comforts that Neovim lacks by default.
     plugins = with pkgs.vimPlugins; [
