@@ -43,8 +43,7 @@
       vim.opt.breakindent = true
 
       -- Gentle movement.
-      -- Keeps nearby lines visible, avoiding sudden jumps.
-      vim.opt.scrolloff = 5
+      -- Steps through long paragraphs row by row.
       vim.opt.smoothscroll = true
 
       -- Open folds.
@@ -58,6 +57,10 @@
       -- Thin marker.
       -- Stays narrow while I switch modes.
       vim.opt.guicursor = "n-v-c:ver25,i:ver25,r:ver25"
+
+      -- Trailing spot.
+      -- Allows my cursor to rest beyond final characters.
+      vim.opt.virtualedit = "onemore"
 
       -- Window splits.
       -- Opens fresh panes in natural reading order.
@@ -169,7 +172,7 @@
       # Paints Lua snippets found within Nix strings.
       (nvim-treesitter.withPlugins (parsers: [
         parsers.nix
-        parsers.lua
+        parsers.bash
       ]))
 
       # Paired brackets.
@@ -246,4 +249,28 @@
       }
     ];
   };
+
+  # Automatic coloring.
+  # Recognizes embedded Lua without any markers.
+  xdg.configFile."nvim/after/queries/nix/injections.scm".text = ''
+    ;; extends
+
+    ((binding
+      attrpath: (attrpath) @_name
+      expression: (indented_string_expression
+        (string_fragment) @injection.content))
+      (#eq? @_name "initLua")
+      (#set! injection.language "lua"))
+
+    ((binding_set
+      (binding
+        attrpath: (attrpath) @_plugin)
+      (binding
+        attrpath: (attrpath) @_config
+        expression: (indented_string_expression
+          (string_fragment) @injection.content)))
+      (#eq? @_plugin "plugin")
+      (#eq? @_config "config")
+      (#set! injection.language "lua"))
+  '';
 }
