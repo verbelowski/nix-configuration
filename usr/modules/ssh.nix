@@ -25,7 +25,7 @@
       # Prevents extra identities from confusing servers.
       IdentitiesOnly = true;
 
-      # Caches passphrase.
+      # Cached passphrase.
       # One unlock lasts for my whole session.
       AddKeysToAgent = "yes";
     };

@@ -11,7 +11,7 @@
     "sd_mod"
   ];
 
-  # Virtualisation support.
+  # Virtualization support.
   # Enables virtual machines on this Intel chip.
   boot.kernelModules = [ "kvm-intel" ];
 

@@ -59,7 +59,7 @@
       DNSSEC = "true";
 
       # Encrypted transport.
-      # Stops my provider from reading queries.
+      # Hides my queries from any provider.
       DNSOverTLS = "true";
 
       # Neighbor spoofing.

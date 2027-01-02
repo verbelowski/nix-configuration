@@ -33,7 +33,7 @@
       # Gives up quickly on unreachable caches.
       connect-timeout = 5;
 
-      # Compile anyway.
+      # Local fallback.
       # Slow compiling is better than a failed update.
       fallback = true;
 

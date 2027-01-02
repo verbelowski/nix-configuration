@@ -22,6 +22,6 @@
   };
 
   # Clock zone.
-  # Follows Warsaw, including daylight saving.
+  # Tracks Warsaw, including daylight saving.
   time.timeZone = "Europe/Warsaw";
 }

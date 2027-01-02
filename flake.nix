@@ -40,7 +40,7 @@
       # Provides values even while imports get resolved.
       specialArgs = sharedArgs;
 
-      # Module list,
+      # Module list.
       # Order hardly matters, since options merge.
       modules = [
         # Core files.

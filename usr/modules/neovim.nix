@@ -1,5 +1,5 @@
 { pkgs, ... }: {
-  # Main editor.
+  # Terminal editor.
   # Light enough for quick edits from a tty.
   programs.neovim = {
     # Basic installation.
@@ -17,7 +17,7 @@
     vimdiffAlias = true;
 
     # Lua settings.
-    # Keeps my preferences in one place.
+    # Collects my preferences in one place.
     initLua = ''
       -- Line markers.
       -- Error messages from Nix cite them.
@@ -38,9 +38,13 @@
       vim.opt.expandtab = true
 
       -- Long paragraphs.
-      -- Keeps wrapped text readable while scrolling.
+      -- Makes wrapped text easy to read.
       vim.opt.linebreak = true
       vim.opt.breakindent = true
+
+      -- Gentle movement.
+      -- Keeps nearby lines visible, avoiding sudden jumps.
+      vim.opt.scrolloff = 5
       vim.opt.smoothscroll = true
 
       -- Open folds.
@@ -52,7 +56,7 @@
       vim.opt.cursorline = true
 
       -- Thin marker.
-      -- Keeps one narrow shape while I switch modes.
+      -- Stays narrow while I switch modes.
       vim.opt.guicursor = "n-v-c:ver25,i:ver25,r:ver25"
 
       -- Window splits.
@@ -64,13 +68,13 @@
       -- Outlines popups so they stand apart.
       vim.opt.winborder = "rounded"
 
-      -- True color.
-      -- Lets my highlighter plugin render exact shades.
-      vim.opt.termguicolors = true
-
       -- Lasting undo.
       -- History survives closing a file.
       vim.opt.undofile = true
+
+      -- Unsaved changes.
+      -- Asks before discarding work, instead of failing.
+      vim.opt.confirm = true
 
       -- Forgiving search.
       -- Only a capital letter turns strictness on.
@@ -82,22 +86,76 @@
       vim.opt.inccommand = "split"
 
       -- System paste.
-      -- Lets yanks reach other applications directly.
+      -- Carries yanks over to other applications.
       vim.opt.clipboard = "unnamedplus"
+
+      -- True color.
+      -- Lets my highlighter plugin render exact shades.
+      vim.opt.termguicolors = true
+
+      -- Wallpaper palette.
+      -- Maps screen elements to my own colors.
+      local highlights = {
+        Normal = { fg = "#d1bfcf", bg = "NONE" },
+        NormalNC = { fg = "#d1bfcf", bg = "NONE" },
+        NormalFloat = { fg = "#d1bfcf", bg = "NONE" },
+        FloatBorder = { fg = "#a2000b", bg = "NONE" },
+        EndOfBuffer = { bg = "NONE" },
+        WinSeparator = { fg = "#a2000b", bg = "NONE" },
+        Comment = { fg = "#7d7f82", italic = true },
+        Statement = { fg = "#e0454f", bold = true },
+        PreProc = { fg = "#e0454f" },
+        Constant = { fg = "#d9894f" },
+        String = { fg = "#7fa89f" },
+        Function = { fg = "#d98a9a" },
+        Type = { fg = "#9fc4bc" },
+        Identifier = { fg = "#e0dde0" },
+        ["@variable"] = { fg = "#d1bfcf" },
+        Special = { fg = "#d98a9a" },
+        Operator = { fg = "#afa2b0" },
+        Delimiter = { fg = "#afa2b0" },
+        Title = { fg = "#e0454f", bold = true },
+        Directory = { fg = "#9fc4bc" },
+        LineNr = { fg = "#5a5e60" },
+        CursorLine = { bg = "#1c1e1e" },
+        CursorLineNr = { fg = "#e0454f", bold = true },
+        Visual = { bg = "#5c1420" },
+        YankFlash = { fg = "#0a0808", bg = "#d9894f" },
+        Search = { fg = "#e0dde0", bg = "#2c4e4d" },
+        CurSearch = { fg = "#e0dde0", bg = "#c10019" },
+        IncSearch = { fg = "#e0dde0", bg = "#c10019" },
+        MatchParen = { fg = "#d9894f", bold = true, underline = true },
+        Pmenu = { fg = "#d1bfcf", bg = "#101314" },
+        PmenuSel = { fg = "#e0dde0", bg = "#5c0000" },
+        StatusLine = { fg = "#e0dde0", bg = "#8d000b" },
+        StatusLineNC = { fg = "#afa2b0", bg = "#410000" },
+        MiniTablineCurrent = { fg = "#e0dde0", bg = "#8d000b", bold = true },
+        MiniTablineVisible = { fg = "#d1bfcf", bg = "#410000" },
+        MiniTablineHidden = { fg = "#7d7f82", bg = "NONE" },
+        MiniTablineModifiedCurrent = { fg = "#0a0808", bg = "#d9894f", bold = true },
+        MiniTablineModifiedVisible = { fg = "#d9894f", bg = "#410000" },
+        MiniTablineModifiedHidden = { fg = "#d9894f", bg = "NONE" },
+        MiniTablineFill = { bg = "NONE" },
+      }
+
+      -- Actual painting.
+      -- Hands each pair over to Neovim.
+      for group, style in pairs(highlights) do
+        vim.api.nvim_set_hl(0, group, style)
+      end
 
       -- Copy feedback.
       -- Briefly lights up whatever I just yanked.
       vim.api.nvim_create_autocmd("TextYankPost", {
         callback = function()
-          vim.hl.on_yank()
+          vim.hl.on_yank({ higroup = "YankFlash", timeout = 250 })
         end,
       })
 
       -- Syntax trees.
-      -- Parses files deeply, revealing nested languages.
+      -- Lights up nested Lua when I open Nix.
       vim.api.nvim_create_autocmd("FileType", {
         pattern = "nix",
-
         callback = function()
           vim.treesitter.start()
         end,
@@ -122,7 +180,7 @@
       }
 
       # Color previews.
-      # Reveals each hex code as its real shade.
+      # Reveals every written value as its real shade.
       {
         plugin = nvim-colorizer-lua;
         config = ''
@@ -156,7 +214,7 @@
               -- Controls how matches look on screen.
               display = {
                 -- Separate marker.
-                -- Leaves code untouched and draws a square beside it.
+                -- Draws one square beside code, leaving it untouched.
                 mode = "virtualtext",
 
                 -- Leading square.
@@ -166,6 +224,23 @@
                 },
               },
             },
+          })
+        '';
+      }
+
+      # Buffer tabs.
+      # Gathers open files above my code.
+      {
+        plugin = mini-tabline;
+        config = ''
+          require("mini.tabline").setup({
+            -- Plain labels.
+            -- Spares me from installing another library.
+            show_icons = false,
+
+            -- Extra indicator.
+            -- Reserves that line purely for open files.
+            tabpage_section = "none",
           })
         '';
       }

@@ -48,7 +48,7 @@
       flake = "github:verbelowski/nix-configuration#${vars.hostname}";
 
       # Verbose journal.
-      # When a builds fails unattended, I want its full output.
+      # When a build fails unattended, I want its full output.
       flags = [ "--print-build-logs" ];
     };
 

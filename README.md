@@ -6,7 +6,7 @@
   <img src=".github/assets/nixos-logo.png" alt="NixOS logo" width="100px" />
 
   <!-- Project title. -->
-  <!-- Keeps search results umambiguous. -->
+  <!-- Keeps search results unambiguous. -->
   <h3>nix-configuration</h3>
   <p>Personal NixOS configuration with Niri and Noctalia shell dotfiles.</p>
 
@@ -136,7 +136,7 @@ This configuration targets a Lenovo IdeaCentre Gaming 5 desktop:
 │   │   │   # Restricts powerful actions.
 │   │   ├── systemd.nix
 │   │   │   # Background services.
-│   │   │   # Keeps unattended work healthy.
+│   │   │   # Looks after unattended work.
 │   │   └── users.nix
 │   │       # Login account.
 │   │       # Describes who I am on this system.
@@ -165,7 +165,7 @@ This configuration targets a Lenovo IdeaCentre Gaming 5 desktop:
 │   │   │   # Secures access to my online code.
 │   │   └── zsh.nix
 │   │       # Interactive shell.
-│   │       # Makes everyday terminal work easier.
+│   │       # Upgrades daily terminal work.
 │   └── home-configuration.nix
 │       # Home entry.
 │       # Collects settings without their own module.
@@ -177,16 +177,16 @@ This configuration targets a Lenovo IdeaCentre Gaming 5 desktop:
 │   # Stops Windows carriage returns from breaking scripts.
 ├── .gitignore
 │   # Ignored paths.
-│   # Keeps local clutter from being committed.
+│   # Holds local clutter back from commits.
 ├── CLAUDE.md
 │   # Assistant instructions.
-│   # Sets ground rules for AI in this repo.
+│   # Lays down ground rules for AI here.
 ├── flake.lock
 │   # Pinned revisions.
 │   # Locks exact commits for identical rebuilds.
 ├── flake.nix
 │   # Main entrypoint.
-│   # Any build starts by reading this.
+│   # Builds start by reading this.
 ├── install.sh
 │   # Bootstrap script.
 │   # Less typing on a blank computer.
@@ -195,7 +195,7 @@ This configuration targets a Lenovo IdeaCentre Gaming 5 desktop:
 │   # MIT lets others borrow pieces freely.
 ├── README.md
 │   # Front page.
-│   # What people see first what they open my repo.
+│   # What people see first when they open my repo.
 └── TODO.md
     # Open tasks.
     # Work left before I call this finished.
@@ -257,12 +257,12 @@ Distributed under the terms of the MIT License. See [LICENSE](LICENSE).
 [stars-href]: https://github.com/verbelowski/nix-configuration/stargazers
 
 <!-- Download size. -->
-<!-- How light a clone will be. -->
+<!-- Tells visitors that cloning is quick. -->
 [repo-size]: https://img.shields.io/github/repo-size/verbelowski/nix-configuration?color=b16286&labelColor=282828&style=for-the-badge&logo=github&logoColor=b16286
 [repo-size-href]: https://github.com/verbelowski/nix-configuration
 
 <!-- Release channel. -->
-<!-- Shows I picked stable over unstable. -->
+<!-- Declares I picked stable over unstable. -->
 [nixos]: https://img.shields.io/badge/nixos-stable-blue.svg?color=458588&labelColor=282828&style=for-the-badge&logo=nixos&logoColor=458588
 [nixos-href]: https://nixos.org/
 

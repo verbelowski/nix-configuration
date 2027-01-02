@@ -65,7 +65,7 @@
       "ksmbd"
 
       # Legacy filesystems.
-      # Prevents random USB drives from loading then.
+      # Prevents random USB drives from loading them.
       "cramfs"
       "jffs2"
       "freevxfs"
@@ -83,7 +83,7 @@
       "fs.protected_regular" = 2;
 
       # Crash dumps.
-      # Prevents core files that would otherwise pile up.
+      # Throws away core files before they pile up.
       "kernel.core_pattern" = "|${pkgs.coreutils}/bin/false";
 
       # Hidden addresses.
@@ -122,7 +122,7 @@
       "net.ipv4.icmp_ignore_bogus_error_responses" = 1;
 
       # Route changes.
-      # Keeps others from rerouting my traffic.
+      # Lets nobody else reroute my traffic.
       "net.ipv4.conf.all.accept_redirects" = 0;
       "net.ipv4.conf.default.accept_redirects" = 0;
       "net.ipv6.conf.all.accept_redirects" = 0;
@@ -158,7 +158,7 @@
         enable = true;
 
         # Locked entries.
-        # Stops whoever sits here from gaining root.
+        # Protects root from whoever sits here.
         editor = false;
 
         # Menu resolution.

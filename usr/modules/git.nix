@@ -78,14 +78,14 @@ in {
       tag.gpgSign = true;
 
       # Line endings.
-      # Stripe Windows carriage returns from commits.
+      # Strips Windows carriage returns from commits.
       core.autocrlf = "input";
 
       # Branch naming.
       # Matches new GitHub repositories.
       init.defaultBranch = "main";
 
-      # SSh rewriting.
+      # SSH rewriting.
       # Pasted web links still authenticate with my key.
       url."git@github.com:".insteadOf = "https://github.com/";
 
@@ -117,7 +117,7 @@ in {
         autoStash = true;
 
         # Fixup commits.
-        # Moves amendments into places automatically.
+        # Moves amendments into place automatically.
         autoSquash = true;
 
         # Stacked branches.
