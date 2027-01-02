@@ -132,9 +132,9 @@
         MiniTablineCurrent = { fg = "#e0dde0", bg = "#8d000b", bold = true },
         MiniTablineVisible = { fg = "#d1bfcf", bg = "#410000" },
         MiniTablineHidden = { fg = "#a0a2a5", bg = "NONE" },
-        MiniTablineModifiedCurrent = { fg = "#ffb8b0", bg = "#8d000b", bold = true, italic = true },
-        MiniTablineModifiedVisible = { fg = "#ffb8b0", bg = "#410000", italic = true },
-        MiniTablineModifiedHidden = { fg = "#d98a9a", bg = "NONE", italic = true },
+        MiniTablineModifiedCurrent = { fg = "#ffb8b0", bg = "#8d000b", bold = true },
+        MiniTablineModifiedVisible = { fg = "#ffb8b0", bg = "#410000" },
+        MiniTablineModifiedHidden = { fg = "#d98a9a", bg = "NONE" },
         TablineFill = { bg = "NONE" },
       }
 
@@ -228,19 +228,16 @@
         '';
       }
 
-      # ...
-      # ...
-      {
-        plugin = mini-icons;
-        config = ''require("mini.icons").setup()'';
-      }
-
       # Buffer tabs.
       # Gathers open files above my code.
       {
         plugin = mini-tabline;
         config = ''
           require("mini.tabline").setup({
+            -- Plain labels.
+            -- Spares me from installing another library.
+            show_icons = false,
+
             -- Extra indicator.
             -- Reserves that line purely for open files.
             tabpage_section = "none",
