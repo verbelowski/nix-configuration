@@ -228,16 +228,19 @@
         '';
       }
 
+      # ...
+      # ...
+      {
+        plugin = mini-icons;
+        config = ''require("mini.icons").setup()'';
+      }
+
       # Buffer tabs.
       # Gathers open files above my code.
       {
         plugin = mini-tabline;
         config = ''
           require("mini.tabline").setup({
-            -- Plain labels.
-            -- Spares me from installing another library.
-            show_icons = false,
-
             -- Extra indicator.
             -- Reserves that line purely for open files.
             tabpage_section = "none",
