@@ -83,6 +83,7 @@
         background-color = "#0a0c0d";
 
         focus-ring = {
+          width = 3;
           active-color = "#a2000b";
           inactive-color = "#00000000";
           urgent-color = "#00000000";
@@ -106,7 +107,6 @@
       screenshot-path = null;
       clipboard.disable-primary = { };
       hotkey-overlay.skip-at-startup = { };
-      blur.saturation = 1.2;
       overview.backdrop-color = "#161a1b";
 
       # ---------- Gestures ----------
